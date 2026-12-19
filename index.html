@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f4c5c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Porto">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Porto</title>
+<meta name="claude:search" content="Protótipo de aplicativo sem feed nem algoritmo: a pessoa escolhe o que veio buscar (novidade, mergulho num interesse, falar com alguém, descansar, registrar uma conquista ou começar uma tarefa) e recebe uma sessão com começo, meio e fim. Há também três desafios diários (grade de lógica, palavra escondida e balança de pesos), sem cronômetro nem sequência de dias. Abaixo do app, uma tabela relaciona cada necessidade ao mecanismo da rede social que a explora e à escolha de design que a atende sem prender.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1f27);--ink:light-dark(#0f2f3a,#e8f1f2);--sea:light-dark(#0f4c5c,#0f4c5c);--sea2:light-dark(#d9ecee,#123642);--soft:light-dark(#5b7680,#9fb7bd);--acc:#ff6b4a;--card:light-dark(#f3f8f8,#10303b);--line:light-dark(#d3e2e4,#1f4653)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;margin:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--sea);color:#fff;padding-bottom:0}
+header h1{font-size:clamp(34px,5vw,52px)}
+header .wrap>p{max-width:62ch;margin:.6em 0 0;color:#cfe5e8}
+.stage{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start;margin-top:28px}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+.phone{background:var(--bg);color:var(--ink);border-radius:28px 28px 0 0;min-height:640px;padding:22px 20px 28px;box-shadow:0 -8px 40px rgba(0,0,0,.25);position:relative}
+.side{color:#e4f1f3;padding-bottom:40px}
+.side h2{font-size:26px;color:#fff;margin-bottom:10px}
+.side ul{padding-left:1.1em;margin:0}
+.side li{margin:.45em 0;max-width:60ch}
+.side b{color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:18px}
+.logo{font:700 22px Outfit,sans-serif;display:flex;align-items:center;gap:8px}
+.meter{font-size:13.5px;color:var(--soft);text-align:right}
+button,.btn{font:inherit;border:0;border-radius:14px;min-height:44px;padding:10px 16px;cursor:pointer;background:var(--sea);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button.ghost,.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button.acc{background:var(--acc);color:#fff}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,textarea,select{font:inherit;font-size:16px;width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+label{font-weight:700;display:block;margin:14px 0 6px}
+.q{font:700 26px/1.1 Outfit,sans-serif;margin:4px 0 16px}
+.needs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.need{background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:18px;padding:14px;text-align:left;display:block;min-height:112px}
+.need svg{width:30px;height:30px;display:block;margin-bottom:8px}
+.need b{display:block;font-family:Outfit,sans-serif;font-size:18px}
+.need span{font-size:13.5px;color:var(--soft)}
+.need:hover{border-color:var(--sea)}
+.back{background:none;color:var(--soft);padding:0;min-height:44px}
+.card{background:var(--card);border-radius:20px;padding:20px;margin:12px 0;border:1.5px solid var(--line)}
+.card h3{font-size:21px;margin-bottom:8px}
+.try{margin-top:12px;padding-top:12px;border-top:1.5px dashed var(--line);font-size:15px}
+.try b{color:var(--acc)}
+.dots{display:flex;gap:6px;margin:6px 0 2px}
+.dots i{width:28px;height:6px;border-radius:3px;background:var(--line)}
+.dots i.on{background:var(--sea)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{background:var(--card);color:var(--ink);border:1.5px solid var(--line);min-height:44px}
+.chips button.sel{background:var(--sea);color:#fff;border-color:var(--sea)}
+.timer{display:grid;place-items:center;margin:18px 0}
+.timer svg{width:220px;height:220px}
+.timer .t{font:700 40px Outfit,sans-serif}
+.small{font-size:13.5px;color:var(--soft)}
+.list{list-style:none;padding:0;margin:10px 0 0}
+.list li{padding:10px 0;border-bottom:1px solid var(--line)}
+.list li small{display:block;color:var(--soft);font-size:13px}
+.end{text-align:center;padding-top:20px}
+.end svg{width:150px;height:110px}
+.breath{width:200px;height:200px;border-radius:50%;margin:30px auto;background:radial-gradient(circle at 40% 35%,#8fd0d6,var(--sea));transform:scale(.6);transition:transform 4s ease-in-out}
+.breath.in{transform:scale(1)}
+@media(prefers-reduced-motion:reduce){.breath{transition:none}}
+.why{background:var(--bg)}
+.why h2{font-size:clamp(28px,3.4vw,40px);max-width:24ch}
+.why .lead{max-width:68ch;color:var(--soft);margin:.8em 0 1.6em}
+.map{display:grid;gap:0;border-top:3px solid var(--ink)}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.3fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.mrow.h{font-weight:700;color:var(--soft);font-size:14px;padding:10px 0}
+.mrow b{font-family:Outfit,sans-serif;font-size:19px;display:block}
+.mrow .who{font-size:13.5px;color:var(--soft)}
+.mrow .fix{color:var(--ink)}
+.mrow .fix::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--acc);margin-right:8px}
+@media(max-width:700px){.mrow{grid-template-columns:minmax(0,1fr)}.mrow.h{display:none}.mrow>div:nth-child(2)::before{content:"Como a rede explora: ";font-weight:700}}
+.caveats{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:40px}
+.caveats h3{font-size:20px;margin-bottom:6px}
+.caveats p{margin:0;max-width:60ch}
+.toast{position:absolute;left:20px;right:20px;bottom:16px;background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:12px;font-size:14.5px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+/* Instalado na tela inicial: só o app, em tela cheia */
+@media (display-mode: standalone){
+ header.band{background:var(--bg);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
+ header .wrap>h1,header .wrap>p,.side,.why{display:none}
+ .stage{display:block;margin:0}
+ .phone{border-radius:0;box-shadow:none;min-height:100vh;max-width:560px;margin:0 auto;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+ .toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+}
+.need.wide{grid-column:1/-1;min-height:auto;display:flex;align-items:center;gap:14px}
+.need.wide svg{margin:0}
+.board{display:grid;justify-content:center;margin:16px 0}
+.cell{aspect-ratio:1;padding:0;min-height:0;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;font:700 24px Outfit,sans-serif}
+.cell.giv{background:var(--sea2);cursor:default}
+.cell.sel{border:3px solid var(--acc)}
+.cell.bad{color:var(--acc);text-decoration:underline wavy}
+.rel{display:grid;place-items:center;font:700 15px Outfit,sans-serif;color:var(--soft)}
+.pad{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pad button{min-width:50px}
+.boxes{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.boxes i{width:38px;height:46px;border-bottom:3px solid var(--ink);display:grid;place-items:center;font:700 24px Outfit,sans-serif;font-style:normal}
+.clues{list-style:none;padding:0;margin:0}
+.clues li{font:700 22px Outfit,sans-serif;padding:8px 0}
+.gap{display:inline-block;border-bottom:3px solid var(--acc);height:.9em;vertical-align:-3px}
+.eq{display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:12px 0;border-bottom:1px solid var(--line)}
+.eq svg{width:30px;height:30px}
+.eq b{font:700 22px Outfit,sans-serif;margin-left:auto}
+.tries{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tries span{font-size:13.5px;padding:4px 10px;border-radius:99px;background:var(--card);color:var(--soft);text-decoration:line-through}
+.ok{background:var(--sea);color:#fff;border-radius:16px;padding:14px 16px;margin:14px 0}
+.hub .need{min-height:auto;margin-bottom:10px;width:100%}
+.hub .st{float:right;font-size:13px;color:var(--soft)}
+.hub .st.done{color:var(--acc);font-weight:700}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>Porto</h1>
+  <p>Um lugar para atracar, pegar o que você veio buscar e ir embora. Sem feed, sem algoritmo, sem notificação. Cada visita tem fim.</p>
+  <div class="stage">
+   <div class="phone" id="app" aria-live="polite"></div>
+   <div class="side">
+    <h2>O que muda em relação ao Instagram</h2>
+    <ul>
+     <li><b>Você diz primeiro o que veio buscar.</b> O app não adivinha nem escolhe por você.</li>
+     <li><b>Toda sessão tem um fim visível.</b> Três curiosidades por dia, um cronômetro escolhido antes de começar, uma tela de saída.</li>
+     <li><b>Nada é aleatório na quantidade.</b> O conteúdo muda, mas você sabe exatamente quanto vai receber. É a imprevisibilidade da recompensa, não a recompensa, que prende.</li>
+     <li><b>Sem curtidas, sem contadores de outras pessoas.</b> A validação vem do seu próprio registro de conquistas e de conversas reais.</li>
+     <li><b>O app mostra quanto tempo você passou nele</b>, sem esconder.</li>
+    </ul>
+    <p class="small" style="color:#a9cdd2;margin-top:18px">Protótipo: o que você escreve fica só neste navegador.</p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band why">
+ <div class="wrap">
+  <h2>Cada recompensa do feed tem uma versão que termina</h2>
+  <p class="lead">As pesquisas não dizem que autistas, pessoas com TDAH ou com altas habilidades "são viciados em Instagram". Dizem coisas mais específicas: TDAH tem a ligação mais consistente com uso problemático; autistas usam redes principalmente por comunidade, controle da comunicação e interesses específicos; para altas habilidades, os estudos comparativos não acharam diferença em vício. Por isso o app parte das necessidades, não dos diagnósticos.</p>
+  <div class="map" id="map"></div>
+  <div class="caveats">
+   <div><h3>O que este app não resolve</h3><p>Conexão com outras pessoas de verdade exige uma rede social de verdade, com servidor, moderação e gente. Aqui ela é delegada ao WhatsApp, a uma pessoa que você escolheu. Uma comunidade sem feed é o próximo passo, e o mais difícil.</p></div>
+   <div><h3>O risco de ficar chato</h3><p>Tirar a recompensa imprevisível tira também parte do prazer. Para quem tem TDAH, um app "saudável" e sem graça é abandonado em uma semana. Isso precisa ser testado com usuários reais antes de qualquer outra coisa.</p></div>
+   <div><h3>Não é tratamento</h3><p>Uso problemático de redes, quando existe, costuma vir junto com ansiedade, solidão ou TDAH sem acompanhamento. O app pode reduzir o atrito, mas não substitui suporte clínico.</p></div>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const NEEDS=[
+ {id:'jog',t:'Desafio do dia',s:'três problemas para pensar com calma',w:1,ic:'<rect x="3" y="3" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="17" y="3" width="10" height="10" rx="2" fill="#ff6b4a"/><rect x="3" y="17" width="10" height="10" rx="2" fill="none" stroke="#ff6b4a" stroke-width="2.5"/><rect x="17" y="17" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/>'},
+ {id:'nov',t:'Novidade',s:'algo curioso, rápido',ic:'<circle cx="15" cy="15" r="11" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15 8v8l5 3" stroke="#ff6b4a" stroke-width="2.5" fill="none" stroke-linecap="round"/>'},
+ {id:'mer',t:'Mergulho',s:'no assunto que eu amo',ic:'<path d="M3 18c4-4 8 4 12 0s8 4 12 0" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15 3v11" stroke="#ff6b4a" stroke-width="2.5" stroke-linecap="round"/><path d="M11 10l4 4 4-4" stroke="#ff6b4a" stroke-width="2.5" fill="none"/>'},
+ {id:'gen',t:'Gente',s:'falar com alguém',ic:'<circle cx="10" cy="11" r="4" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="21" cy="11" r="4" fill="none" stroke="#ff6b4a" stroke-width="2.5"/><path d="M3 26c1-5 4-7 7-7s6 2 7 7M14 26c1-5 4-7 7-7s6 2 7 7" stroke="currentColor" stroke-width="2.5" fill="none"/>'},
+ {id:'des',t:'Descanso',s:'desligar um pouco',ic:'<path d="M21 4a11 11 0 1 0 5 17A9 9 0 0 1 21 4z" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="23" cy="9" r="2" fill="#ff6b4a"/>'},
+ {id:'con',t:'Ser visto',s:'registrar algo que fiz',ic:'<path d="M15 3l3.5 7.5L26 12l-5.5 5 1.5 8-7-4-7 4 1.5-8L4 12l7.5-1.5z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="15" cy="15" r="2.5" fill="#ff6b4a"/>'},
+ {id:'com',t:'Começar',s:'uma tarefa que travou',ic:'<rect x="4" y="6" width="22" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 11l7 4-7 4z" fill="#ff6b4a"/>'}
+];
+const MAP=[
+ ['Novidade','Mais citado em TDAH: busca de estímulo quando o ambiente está monótono.','Feed infinito com recompensa em intervalo variável: o próximo post pode ser incrível, então você rola mais um.','Três curiosidades por dia, cada uma com uma pequena ação no mundo real. Acabou, acabou.'],
+ ['Mergulho','Interesses específicos em autismo; curiosidade intensa em altas habilidades.','O algoritmo descobre seu interesse e o usa como isca, misturando com outras coisas para te manter rolando.','Você nomeia o assunto, escolhe a duração antes de começar e sai com uma anotação sua, não com 40 vídeos vistos.'],
+ ['Gente','Autistas relatam que a comunicação online dá mais controle e menos sobrecarga.','Conexão vira plateia: curtidas, seguidores, comparação. Muito contato raso, pouco contato real.','Uma pessoa, uma mensagem, pelo WhatsApp. Com sugestões de como puxar assunto para baixar a barreira.'],
+ ['Descanso','Descompressão depois de mascarar o dia inteiro; sobrecarga sensorial.','Rolar parece descanso, mas é estímulo contínuo. A pessoa sai mais cansada do que entrou.','Três minutos de respiração guiada por uma forma que cresce e diminui. Nada para ler.'],
+ ['Ser visto','Rejeição sensível e histórico de críticas são comuns em TDAH.','Validação medida em números públicos, que variam sem você controlar.','Um registro privado das suas conquistas, por menores que sejam. Ninguém conta, ninguém compara.'],
+ ['Desafio','Prazer de resolver um problema difícil; tédio com o fácil, comum em altas habilidades e TDAH.','Jogos fáceis demais, níveis infinitos, anúncios e sequência de dias que pune quem falha um dia.','Um de cada tipo por dia, em três níveis que você ajusta dizendo como foi. Sem cronômetro, sequência ou ranking; depois de 20 minutos num mesmo desafio, o app pergunta se você quer continuar.'],
+ ['Começar','Paralisia para iniciar tarefas (função executiva). O celular vira fuga.','Abrir o Instagram "só um minutinho" antes da tarefa. O minutinho vira uma hora.','Um cronômetro curto com a tarefa escrita na tela. Começar por 10 minutos é mais fácil do que terminar.']
+];
+const FACTS=[
+ ['Polvos têm três corações e sangue azul.','O sangue deles usa cobre (hemocianina) em vez de ferro para levar oxigênio.','Desenhe um polvo em 60 segundos, de olhos fechados.'],
+ ['O cheiro de terra molhada tem nome: petricor.','Vem de óleos de plantas e de uma substância produzida por bactérias do solo, a geosmina.','Abra uma janela e cheire o ar por 30 segundos.'],
+ ['Corvos reconhecem rostos humanos e lembram deles por anos.','Pesquisadores em Seattle usaram máscaras para testar isso e os corvos ensinaram os filhotes a desconfiar da máscara.','Olhe pela janela e conte quantos pássaros você vê em 1 minuto.'],
+ ['A luz do Sol que você vê saiu de lá há cerca de 8 minutos.','O Sol está a uns 150 milhões de km. Você sempre vê o passado dele.','Fique 1 minuto num lugar com luz natural.'],
+ ['Gatos não sentem o gosto doce.','Eles não têm o gene funcional do receptor de doce.','Coma ou beba algo bem devagar e tente descrever o gosto em três palavras.'],
+ ['O menor osso do corpo humano está no seu ouvido.','O estribo tem cerca de 3 milímetros.','Fique 60 segundos em silêncio e conte quantos sons diferentes você ouve.'],
+ ['Cavalos-marinhos: quem fica grávido é o macho.','A fêmea deposita os ovos numa bolsa no corpo dele, e ele dá à luz.','Mande essa curiosidade para alguém que vai achar graça.'],
+ ['Flamingos são cor-de-rosa por causa do que comem.','Os pigmentos (carotenoides) vêm de algas e crustáceos. Sem eles, ficam esbranquiçados.','Olhe em volta e encontre três coisas cor-de-rosa.'],
+ ['Uma nuvem cúmulo comum pesa centenas de toneladas.','A água fica espalhada em gotículas minúsculas por um volume enorme de ar, por isso flutua.','Vá até a janela e procure uma nuvem com formato de alguma coisa.'],
+ ['Abelhas indicam onde estão as flores dançando.','A direção e a duração da "dança do requebrado" dizem às outras o rumo e a distância.','Levante e dance uma música inteira. Ninguém está vendo.'],
+ ['Tardígrados aguentam anos completamente secos.','Eles entram num estado chamado criptobiose e voltam à vida com água.','Beba um copo de água agora.'],
+ ['A Grande Muralha da China não é visível a olho nu do espaço.','É comprida, mas estreita demais. Astronautas confirmam o mito como falso.','Pense num "fato" que todo mundo repete e que você nunca checou.'],
+ ['Coalas têm impressões digitais parecidas com as humanas.','São tão parecidas que é difícil distinguir no microscópio.','Olhe a ponta do seu dedo com atenção por 30 segundos.'],
+ ['O coração da baleia-azul pesa cerca de 180 kg.','Um coração preservado foi pesado no Canadá em 2015.','Coloque a mão no peito e conte seus batimentos por 15 segundos.'],
+ ['Bananas são levemente radioativas.','Elas têm potássio, e uma pequena fração do potássio natural é radioativa. É inofensivo.','Coma uma fruta, se tiver uma por perto.']
+];
+const OPENERS=['Lembrei de você hoje por causa de…','Vi uma coisa que é a sua cara:','Faz tempo! Como você tá de verdade?','Queria te contar uma coisa boba que aconteceu:','Topa um café/chamada essa semana?'];
+
+const K='porto.v1';
+let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+S.dives=S.dives||[];S.wins=S.wins||[];S.people=S.people||[];S.min=S.min||{};S.seen=S.seen||{};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=document.getElementById('app');
+
+// ---- Desafios: gerados pela data, iguais para o dia inteiro ----
+const seedOf=s=>{let h=1779033703;for(const c of s){h=Math.imul(h^c.charCodeAt(0),3432918353);h=h<<13|h>>>19}return h>>>0};
+const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const shuf=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const dayNo=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z]/g,'');
+const CH=()=>{const d=today();if(!S.ch||!S.ch[d])S.ch={[d]:{}};return S.ch[d]};
+const GC={};
+const LV={l:'Leve',m:'Médio',p:'Pesado'},ORD=['l','m','p'],GAMES={g:'Grade',p:'Ponte',b:'Balança'};
+S.lv=S.lv||{g:'m',p:'m',b:'m'};S.hist=S.hist||[];
+// o nível de hoje fica fixo depois de aberto; mudanças pela avaliação valem para amanhã
+const TL=()=>{const c=CH();return c.lv||(c.lv={...S.lv})};
+const gn=()=>({l:4,m:5,p:6})[TL().g];
+const stOf=k=>k==='g'?gst(gn()):k==='p'?pst():bst();
+const curKey=()=>view==='g'?'g':view==='p'?'p':view==='b'?'b':null;
+function lvChips(k){const st=stOf(k);if(st.started||st.done)return `<p class="small">Nível ${LV[TL()[k]].toLowerCase()}</p>`;
+ return `<div class="chips" style="margin:4px 0 10px">${ORD.map(l=>`<button data-lv="${k}:${l}" class="${TL()[k]===l?'sel':''}">${LV[l]}</button>`).join('')}</div>`}
+function finish(k,st){st.done=true;const hints=k==='p'?st.shown-(st.lv==='l'?2:1)+st.letters:k==='b'?st.hint:0;
+ S.hist.push({data:today(),jogo:GAMES[k],nivel:LV[TL()[k]],resolvido:!st.gave,dicas:hints,minutos:Math.round(st.min||0),tentativas:(st.tries||[]).length,nota:null});S.hist=S.hist.slice(-120)}
+function rateBox(k){const st=stOf(k);if(st.rateMsg)return `<p class="small">${st.rateMsg}</p>`;
+ return `<p style="font-weight:700;margin:14px 0 6px">Como foi a dificuldade?</p><div class="chips">${[['f','Fácil demais'],['o','No ponto'],['d','Difícil demais']].map(([v,t])=>`<button data-rate="${k}:${v}">${t}</button>`).join('')}</div>`}
+function askBox(st){return st.asking&&!st.done?`<div class="card"><b>Você está há ${Math.round(st.min)} min nesse desafio.</b><p style="margin:6px 0 0">Tudo bem continuar. Só confira se é isso que você quer agora. O progresso fica salvo.</p><div class="row"><button data-act="more">Mais 20 min</button><button class="ghost" data-act="pause">Pausar e sair</button></div></div>`:''}
+
+function solCount(n,cons,given){const b=Array(n*n).fill(0);for(const x in given)b[x]=given[x];let cnt=0;
+ const ok=(x,v)=>{const r=Math.floor(x/n),c=x%n;for(let k=0;k<n;k++){if(k!==c&&b[r*n+k]===v)return false;if(k!==r&&b[k*n+c]===v)return false}
+  for(const q of cons){let o=-1,lt;if(q.a===x){o=q.b;lt=q.lt}else if(q.b===x){o=q.a;lt=!q.lt}else continue;const w=b[o];if(w&&(lt?v>=w:v<=w))return false}return true};
+ const go=x=>{if(cnt>1)return;if(x===n*n){cnt++;return}if(given[x]){go(x+1);return}for(let v=1;v<=n;v++)if(ok(x,v)){b[x]=v;go(x+1);b[x]=0}};
+ go(0);return cnt}
+function makeGrade(n,r){const R=shuf([...Array(n).keys()],r),C=shuf([...Array(n).keys()],r),Y=shuf([...Array(n).keys()].map(x=>x+1),r);
+ const sol=R.map(i=>C.map(j=>Y[(i+j)%n])).flat();const pairs=[];
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){if(j<n-1)pairs.push([i*n+j,i*n+j+1]);if(i<n-1)pairs.push([i*n+j,(i+1)*n+j])}
+ const cons=shuf(pairs,r).slice(0,Math.round(n*n*.4)).map(([a,b])=>({a,b,lt:sol[a]<sol[b]}));
+ const given={},cand=shuf([...Array(n*n).keys()],r);let k=0;
+ while(solCount(n,cons,given)!==1){const c=cand[k++];given[c]=sol[c]}
+ for(const c of Object.keys(given)){const v=given[c];delete given[c];if(solCount(n,cons,given)!==1)given[c]=v}
+ const rel={};cons.forEach(q=>rel[q.a+'-'+q.b]=q.lt);return{n,sol,cons,given,rel}}
+const grade=n=>GC['g'+n]||(GC['g'+n]=makeGrade(n,rng(seedOf(today()+'grade'+n))));
+function gst(n){const c=CH(),k='g'+n;if(!c[k]){const P=grade(n),b=Array(n*n).fill(0);for(const x in P.given)b[x]=P.given[x];c[k]={b,sel:-1}}return c[k]}
+function conf(P,b){const n=P.n,bad=new Set();for(let i=0;i<n;i++)for(let j=0;j<n;j++)for(let k=j+1;k<n;k++){
+ if(b[i*n+j]&&b[i*n+j]===b[i*n+k]){bad.add(i*n+j);bad.add(i*n+k)}if(b[j*n+i]&&b[j*n+i]===b[k*n+i]){bad.add(j*n+i);bad.add(k*n+i)}}
+ for(const q of P.cons){const x=b[q.a],y=b[q.b];if(x&&y&&(q.lt?x>=y:x<=y)){bad.add(q.a);bad.add(q.b)}}return bad}
+
+const PONTE=[
+ ['Guarda',['___-roupa','___-sol','___-chuva']],['Flor',['___ de lis','couve-___','beija-___']],['Porta',['___-voz','___-malas','___-retrato']],
+ ['Arco',['___-da-velha','___ e flecha','___-íris']],['Peixe',['___-boi','___-espada','___-palhaço']],['Caixa',["___ d'água",'___-preta','___ eletrônico']],
+ ['Bem',['___-estar','___-vindo','___-te-vi']],['Meia',['___-idade','___-calça','___-noite']],['Quebra',['___-mar','___-molas','___-cabeça']],
+ ['Passa',['___ de uva','___tempo','___porte']],['Cachorro',['vida de ___','___ do mato','___-quente']],['Lua',['meia ___','___ cheia','___ de mel']],
+ ['Mão',['___ de vaca','___ boba','___ de obra']],['Ponto',['___ de ônibus','___ de vista','___ e vírgula']],['Amor',['___-próprio','___ platônico','___-perfeito']],
+ ['Bola',['___ fora','___ de cristal','___ de neve']],['Céu',['___ da boca','___ estrelado','arranha-___']],['Cabeça',['___ de vento','___-dura','quebra-___']],
+ ['Água',['___ benta','___-viva','___ de coco']],['Fogo',['___-fátuo','___ amigo','___ de artifício']],['Pão',['___ de ló','___-duro','___ de queijo']],
+ ['Boca',['___ livre','___-de-leão','___ de siri']],['Olho',['___ de sogra','___ mágico','___ grande']],
+ ['Bate',['___-volta','___-boca','___-papo']],['Pega',['___-varetas','___ ladrão','___-pega']],['Vira',['___ e mexe','___-casaca','___-lata']],
+ ['Toca',['___ do coelho','___-fitas','___-discos']],['Cara',['___ metade','___ de pau','___ ou coroa']],['Banho',['___-maria','___ de loja','___ de sol']],
+ ['Café',['___ pequeno','___ com leite','___ da manhã']],['Ovo',['___ de Colombo','___ frito','___ de Páscoa']],['Sal',['___ de frutas','___ grosso','___ a gosto']],
+ ['Gol',['___ olímpico','___ de placa','___ contra']],['Pé',['___ de meia','___-frio','___ de moleque']],['Dor',['___ de cotovelo','___ de dente','___ de cabeça']],
+ ['Chave',['___ de ouro','___ mestra','___ de fenda']],['Mesa',['___ de cabeceira','___ redonda','___ de bilhar']],['Cama',['___ de gato','___ elástica','___ de casal']],
+ ['Bicho',['___ de sete cabeças','___-preguiça','___-papão']],['Fio',['___ condutor','___ da meada','___ dental']],['Tiro',['___ de meta','___ no pé','___ ao alvo']],
+ ['Ar',['___ de mistério','___ livre','___-condicionado']],['Estrela',['___ de cinema','___ cadente','___-do-mar']],['Pimenta',['___ biquinho','___-do-reino','___ nos olhos dos outros']],
+ ['Batata',['___ quente','___-doce','___ frita']],['Carta',['___ branca','___ na manga','___ de amor']],['Casa',['___ da mãe Joana','___ de marimbondo','___ própria']],
+ ['Bolo',['dar um ___','___ de rolo','___ de fubá']],['Gelo',['___ baiano','___ seco','quebrar o ___']],['Fila',['___ indiana','furar ___','___ de espera']],
+ ['Vela',['segurar ___','___ de ignição','barco a ___']],['Banco',['___ de areia','___ de reservas','___ de dados']],['Chão',['___ de fábrica','___ batido','perder o ___']],
+ ['Nó',['___ cego','___ de marinheiro','___ na garganta']],['Ferro',['___ velho','mão de ___','___ de passar']],['Ouro',['___ de tolo','___ branco','bodas de ___']],
+ ['Prata',['___ da casa','bodas de ___','medalha de ___']],['Leite',['___ de rosas','___ derramado','___ condensado']],['Coração',['___ de mãe','___ de pedra','___ partido']],
+ ['Sangue',['___ bom','___ azul','___ frio']],['Tempo',['___ real','perda de ___','___ integral']],['Linha',['___ dura','___ do horizonte','___ de chegada']],
+ ['Rede',['___ de pesca','___ de dormir','___ social']],['Sorte',['___ de principiante','golpe de ___','___ grande']],['Papel',['___ principal','___ de parede','___ higiênico']],
+ ['Marca',['___-passo',"___ d'água",'___ registrada']],['Cobra',['___ criada','___-coral','___-cega']],['Rato',['___ de praia','___ de biblioteca','___ de academia']],
+ ['Vaca',['___ de presépio','___ atolada','___ louca']],['Galinha',['___-d\'angola','___ caipira','___ dos ovos de ouro']],['Barriga',['___ da perna','empurrar com a ___','___ de aluguel']],
+ ['Ponta',['___ de estoque','___-cabeça','___ do iceberg']],['Folha',['___ corrida','___ em branco','___ de pagamento']],['Carne',['___ de pescoço','___ e osso','___ de sol']],
+ ['Arroz',['___ carreteiro','___ de festa','___-doce']],['Feijão',['___-fradinho','___ tropeiro','___ com arroz']],['Doce',['água ___','___ de abóbora','___ de leite']],
+ ['Queijo',['___ coalho','___ minas','___ ralado']],['Sapo',['engolir ___','___-cururu','beijar o ___']],['Lobo',['___ do mar','___-guará','___ mau']],
+ ['Peso',['___ morto','___ na consciência','___ pena']],['Sono',['___ dos justos','___ pesado','___ de beleza']],['Fim',['___ de papo','___ do mundo','___ de semana']],
+ ['Hora',['___ H','___ do rush','___ extra']],['Dia',['___ útil','___ a ___','___ dos namorados']],['Noite',['___ de autógrafos','passar a ___ em claro','boa ___']],
+ ['Mundo',['___ cão','___ afora','viver no ___ da lua']],['Bandeira',['dar ___','___ a meio mastro','___ branca']],['Placa',['___-mãe','gol de ___','___ de vídeo']],
+ ['Pedra',['___ fundamental','___-sabão','___ no sapato']],['Areia',['___ demais pro seu caminhãozinho','___ movediça','castelo de ___']],['Onda',['pegar ___','___ verde','___ de calor']],
+ ['Vento',['___ em popa','___ encanado','moinho de ___']],['Chuva',['___ de verão','___ ácida','___ de granizo']]];
+const ponte=()=>PONTE[(dayNo()*37)%PONTE.length];
+const pst=()=>{const c=CH(),l=TL().p;return c.p||(c.p={lv:l,shown:l==='l'?2:1,letters:0,tries:[]})};
+
+const det=m=>m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])-m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])+m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]);
+const dot=(v,w)=>v.reduce((a,k,i)=>a+k*w[i],0);
+// "atalho": a pergunta sai somando ou subtraindo no máximo duas linhas, com multiplicadores até k
+const shortcut=(M,t,k)=>{for(let i=0;i<3;i++)for(let j=i;j<3;j++)for(let a=-k;a<=k;a++)for(let b=-k;b<=k;b++)if(t.every((x,s)=>a*M[i][s]+(i===j?0:b*M[j][s])===x))return true;return false};
+function makeBal(r,lv){const W=lv==='p'?[3,4,5,6,7,8,9,11,12,13]:[2,3,4,5,6,7,8,9];
+ for(;;){const w=shuf(W,r).slice(0,3);let M;
+  do{M=[0,1,2].map(()=>{let v;do{v=[0,1,2].map(()=>Math.floor(r()*4))}while(v.filter(Boolean).length<2);return v})}while(det(M)===0);
+  for(let n=0;n<200;n++){const t=[0,1,2].map(()=>Math.floor(r()*(lv==='p'?4:3)));
+   if(t.reduce((a,b)=>a+b)<2||M.some(m=>m.join()===t.join()))continue;
+   const easy=shortcut(M,t,1),hard=!shortcut(M,t,3);
+   if(lv==='l'?easy:lv==='m'?!easy:hard)return{w,M,t,ans:dot(t,w),sums:M.map(m=>dot(m,w))}}}}
+const bal=()=>{const l=TL().b;return GC['b'+l]||(GC['b'+l]=makeBal(rng(seedOf(today()+'balanca'+l)),l))};
+const bst=()=>{const c=CH();return c.b||(c.b={hint:0,tries:[]})};
+const SH=['<svg viewBox="0 0 30 30" aria-label="círculo"><circle cx="15" cy="15" r="12" fill="var(--sea)"/></svg>','<svg viewBox="0 0 30 30" aria-label="triângulo"><path d="M15 3l13 24H2z" fill="#ff6b4a"/></svg>','<svg viewBox="0 0 30 30" aria-label="quadrado"><rect x="3" y="3" width="24" height="24" rx="3" fill="#e8b23a"/></svg>'];
+const SHN=['círculo','triângulo','quadrado'];
+const shapes=v=>v.map((k,i)=>SH[i].repeat(k)).join('');
+const stat=st=>!st||!(st.started||st.done)?'<span class="st">Não começado</span>':st.done?`<span class="st done">${st.gave?'Resposta vista':'Resolvido'}</span>`:`<span class="st">Em andamento${st.min>=1?' · '+Math.round(st.min)+' min':''}</span>`;
+const giveRow=(a,b)=>`<div class="row"><button class="ghost" data-go="jog">Voltar aos desafios</button>${a?`<button class="ghost" data-act="${a}">${b}</button>`:''}</div>`;
+let view='home',arg=null,tick=null;
+
+// minutes used today, counted only while the page is visible
+setInterval(()=>{if(!document.hidden){const d=today();S.min[d]=(S.min[d]||0)+1/6;
+ const k=curKey();if(k){const st=stOf(k);if(!st.done&&st.started){st.min=(st.min||0)+1/6;if(st.min>=(st.ask||20)&&!st.asking){st.asking=true;save();render()}}}save();const m=document.getElementById('meter');if(m)m.textContent=meterText()}},10000);
+function meterText(){const m=Math.round(S.min[today()]||0);return m<1?'Hoje: menos de 1 min aqui':'Hoje: '+m+' min aqui'}
+
+function top(){return `<div class="top"><div class="logo"><svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3v20M8 10h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M4 17c0 6 5 9 11 9s11-3 11-9" stroke="#ff6b4a" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>Porto</div><div class="meter" id="meter">${meterText()}</div></div>`}
+const backBtn='<button class="back" data-go="home">← voltar</button>';
+
+function go(v,a){clearInterval(tick);tick=null;view=v;arg=a??null;render();window.claude?.hot?.snapshot?.(()=>({view,arg}))}
+
+const V={
+home(){return top()+`<p class="q">O que você veio buscar agora?</p><div class="needs">${NEEDS.map(n=>`<button class="need${n.w?' wide':''}" data-go="${n.id}"><svg viewBox="0 0 30 30" aria-hidden="true">${n.ic}</svg><div><b>${n.t}</b><span>${n.s}</span></div></button>`).join('')}</div><p class="small" style="margin-top:16px">Não tem feed aqui. Escolha uma coisa, faça, e saia.</p>`},
+
+nov(){const d=today(),n=S.seen[d]||0;const base=Math.floor(Date.now()/864e5)*3;
+ if(n>=3)return top()+backBtn+end('As três de hoje acabaram.','Amanhã tem outras três. Que tal fazer uma das ações que ficaram pendentes?');
+ const f=FACTS[(base+n)%FACTS.length];
+ return top()+backBtn+`<div class="dots">${[0,1,2].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div><p class="small">${n+1} de 3 hoje</p><div class="card"><h3>${f[0]}</h3><p style="margin:0">${f[1]}</p><div class="try"><b>Experimente:</b> ${f[2]}</div></div><div class="row"><button data-act="next">${n<2?'Próxima':'Terminar'}</button></div>`},
+
+mer(){if(arg&&arg.run)return top()+timerView('Mergulho em '+esc(arg.topic),'Quando acabar, anote uma coisa que você aprendeu.');
+ const past=[...new Set(S.dives.map(x=>x.topic))].slice(0,6);
+ return top()+backBtn+`<p class="q">Em que você quer mergulhar?</p><label for="topic">Assunto</label><input id="topic" placeholder="ex.: trens japoneses, fungos, Taylor Swift" value="">${past.length?`<p class="small" style="margin:10px 0 6px">Seus assuntos</p><div class="chips">${past.map(p=>`<button data-topic="${esc(p)}">${esc(p)}</button>`).join('')}</div>`:''}<label>Quanto tempo, decidido agora</label><div class="chips" id="durs">${[15,25,45].map(m=>`<button data-dur="${m}" class="${m===25?'sel':''}">${m} min</button>`).join('')}</div><div class="row"><button class="acc" data-act="dive">Começar mergulho</button></div>${S.dives.length?`<p class="small" style="margin-top:20px">Últimas anotações</p><ul class="list">${S.dives.slice(0,4).map(x=>`<li>${esc(x.note)}<small>${esc(x.topic)} · ${esc(x.date)}</small></li>`).join('')}</ul>`:''}`},
+
+merNote(){return top()+`<p class="q">Fim do mergulho.</p><label for="note">O que você aprendeu ou achou mais interessante sobre ${esc(arg.topic)}?</label><textarea id="note" placeholder="Uma frase já basta"></textarea><div class="row"><button data-act="saveNote">Guardar e sair</button><button class="ghost" data-go="out">Sair sem anotar</button></div>`},
+
+gen(){const ppl=S.people;return top()+backBtn+`<p class="q">Com quem você quer falar?</p><label for="pname">Nome</label><input id="pname" placeholder="ex.: Ana, meu irmão" value="${esc(arg?.name||'')}">${ppl.length?`<div class="chips" style="margin-top:8px">${ppl.map(p=>`<button data-person="${esc(p)}">${esc(p)}</button>`).join('')}</div>`:''}<label for="msg">Mensagem</label><textarea id="msg" placeholder="Escreva aqui ou use uma sugestão"></textarea><div class="chips" style="margin-top:8px">${OPENERS.map((o,i)=>`<button data-open="${i}">${o}</button>`).join('')}</div><div class="row"><a class="btn acc" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Abrir no WhatsApp</a><button class="ghost" data-act="copy">Copiar</button></div><p class="small">O WhatsApp abre com a mensagem pronta. Você escolhe o contato lá.</p>`},
+
+des(){return top()+backBtn+`<p class="q" style="text-align:center">Inspire quando crescer.<br>Solte quando diminuir.</p><div class="breath" id="breath"></div><p class="t" id="bt" style="text-align:center;font:700 28px Outfit,sans-serif">3:00</p><div class="row" style="justify-content:center"><button class="ghost" data-go="out">Parar</button></div>`},
+
+con(){return top()+backBtn+`<p class="q">O que você fez hoje que conta?</p><p class="small">Vale coisa pequena: tomei banho, respondi aquele e-mail, saí de casa.</p><label for="win">Conquista</label><input id="win" placeholder="ex.: liguei para marcar o médico"><div class="row"><button class="acc" data-act="win">Guardar</button></div>${S.wins.length?`<p class="small" style="margin-top:20px">Seu pote: ${S.wins.length} ${S.wins.length===1?'coisa':'coisas'}</p><ul class="list">${S.wins.slice(0,8).map(w=>`<li>${esc(w.t)}<small>${esc(w.d)}</small></li>`).join('')}</ul>`:'<p class="small" style="margin-top:20px">Seu pote ainda está vazio.</p>'}`},
+
+com(){if(arg&&arg.run)return top()+timerView(esc(arg.task),'Só isso por agora. O resto pode esperar.');
+ return top()+backBtn+`<p class="q">Qual tarefa travou?</p><label for="task">Escreva o primeiro passo, bem pequeno</label><input id="task" placeholder="ex.: abrir o documento do relatório"><label>Por quanto tempo</label><div class="chips" id="durs">${[5,10,20].map(m=>`<button data-dur="${m}" class="${m===10?'sel':''}">${m} min</button>`).join('')}</div><div class="row"><button class="acc" data-act="start">Começar junto</button></div><p class="small">A tela fica aberta com a tarefa, como alguém trabalhando ao seu lado.</p>`},
+
+jog(){const c=CH(),L=TL(),G=c['g'+gn()];const all=G?.done&&c.p?.done&&c.b?.done;
+ return top()+backBtn+`<p class="q">Desafio do dia</p><p class="small">Um de cada por dia, igual para todo mundo que abrir hoje. Sem cronômetro, sem sequência de dias, sem ranking. Leve o tempo que precisar; dica não tira ponto.</p><div class="hub" style="margin-top:14px">
+ <button class="need" data-go="g" data-n="${gn()}">${stat(G)}<b>Grade</b><span>Lógica: números de 1 a ${gn()} e sinais de maior e menor. Nível ${LV[L.g].toLowerCase()}.</span></button>
+ <button class="need" data-go="p">${stat(c.p)}<b>Ponte</b><span>Palavras: a palavra que completa as três expressões. Nível ${LV[L.p].toLowerCase()}.</span></button>
+ <button class="need" data-go="b">${stat(c.b)}<b>Balança</b><span>Números: quanto pesa cada forma. Nível ${LV[L.b].toLowerCase()}.</span></button></div>
+ ${all?'<div class="ok">Os três de hoje estão feitos. Amanhã tem outros. Não há mais nada para destravar aqui hoje.</div><div class="row"><button data-go="out">Sair</button></div>':'<p class="small">Depois de cada desafio, você diz se foi fácil ou difícil, e o nível de amanhã se ajusta. Quem decide é você, não um algoritmo.</p>'}
+ <details style="margin-top:18px"><summary class="small" style="cursor:pointer;min-height:44px;display:flex;align-items:center">Dados para teste (${S.hist.length} ${S.hist.length===1?'desafio':'desafios'})</summary><p class="small">Se você está testando o Porto, copie e envie para quem pediu. Inclui só data, nível, tempo, dicas e sua avaliação. Nada do que você escreveu nas outras áreas.</p><button class="ghost" data-act="export">Copiar dados dos desafios</button></details>`},
+
+g(){const n=arg.n,P=grade(n),st=gst(n),bad=conf(P,st.b);const tr=[...Array(2*n-1)].map((_,j)=>j%2?(n>5?'12px':'16px'):'minmax(0,54px)').join(' ');let h='';
+ for(let i=0;i<2*n-1;i++)for(let j=0;j<2*n-1;j++){
+  if(i%2===0&&j%2===0){const x=(i/2)*n+j/2,gv=x in P.given;h+=`<button class="cell${gv?' giv':''}${st.sel===x&&!st.done?' sel':''}${bad.has(x)?' bad':''}" data-cell="${x}" aria-label="linha ${i/2+1}, coluna ${j/2+1}">${st.b[x]||''}</button>`}
+  else if(i%2===0){const x=(i/2)*n+(j-1)/2,lt=P.rel[x+'-'+(x+1)];h+=`<span class="rel">${lt===undefined?'':lt?'&lt;':'&gt;'}</span>`}
+  else if(j%2===0){const x=((i-1)/2)*n+j/2,lt=P.rel[x+'-'+(x+n)];h+=`<span class="rel">${lt===undefined?'':lt?'∧':'∨'}</span>`}
+  else h+='<span></span>'}
+ return top()+`<button class="back" data-go="jog">← desafios</button><p class="q">Grade ${n}×${n}</p>${lvChips('g')}${askBox(st)}<p class="small">Cada linha e cada coluna tem os números de 1 a ${n}, sem repetir. O sinal entre duas casas aponta para a menor. Casas escuras já vêm preenchidas. Toque numa casa e escolha o número.</p>
+ <div class="board" style="grid-template-columns:${tr};grid-template-rows:${tr}">${h}</div>
+ ${st.done?`<div class="ok">${st.gave?'Esta é a solução.':'Resolvido. Esse era o de hoje.'}</div>`+rateBox('g')+giveRow():`<div class="pad">${[...Array(n)].map((_,i)=>`<button data-num="${i+1}">${i+1}</button>`).join('')}<button class="ghost" data-num="0">Apagar</button></div>${bad.size?'<p class="small" style="text-align:center">Os números sublinhados quebram alguma regra.</p>':''}`+giveRow('ggive','Ver solução')}`},
+
+p(){const [word,clues]=ponte(),st=pst(),A=norm(word),sh=st.done?3:st.shown;const gap=`<span class="gap" style="width:${A.length*.75+.6}em"></span>`;
+ return top()+`<button class="back" data-go="jog">← desafios</button><p class="q">Ponte</p>${lvChips('p')}${askBox(st)}<p class="small">A mesma palavra completa as três expressões. ${st.lv==='l'?'Começa com duas pistas.':'Começa com uma pista.'} As outras você abre se precisar.${st.lv==='p'?' No pesado, não há dica de letra.':''}</p>
+ <ul class="clues" style="margin-top:12px">${clues.slice(0,sh).map(c=>`<li>${esc(c).split('___').join(gap)}</li>`).join('')}</ul>
+ <div class="boxes" aria-label="${A.length} letras">${[...A].map((ch,i)=>`<i>${st.done||i<st.letters?ch:''}</i>`).join('')}</div>
+ ${st.done?`<div class="ok">${st.gave?'A palavra era':'Isso:'} ${esc(word)}.</div>`+rateBox('p')+giveRow():`<label for="guess">Sua resposta (${A.length} letras)</label><input id="guess" autocomplete="off" autocapitalize="characters"><div class="row"><button class="acc" data-act="pguess">Tentar</button>${sh<3?'<button class="ghost" data-act="pclue">Outra pista</button>':''}${st.lv!=='p'&&st.letters<A.length-1?'<button class="ghost" data-act="pletter">Uma letra</button>':''}</div>${st.tries.length?`<div class="tries">${st.tries.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}`+giveRow('pgive','Ver resposta')}`},
+
+b(){const B=bal(),st=bst();
+ return top()+`<button class="back" data-go="jog">← desafios</button><p class="q">Balança</p>${lvChips('b')}${askBox(st)}<p class="small">Cada forma tem um peso inteiro, sempre o mesmo. As três linhas de cima são verdade. Descubra o peso de baixo.</p>
+ ${B.M.map((m,i)=>`<div class="eq">${shapes(m)}<b>= ${B.sums[i]}</b></div>`).join('')}
+ <div class="eq" style="border:0"><span style="font-weight:700;margin-right:6px">Quanto pesa</span>${shapes(B.t)}<b>= ${st.done?B.ans:'?'}</b></div>
+ ${st.hint||st.done?`<p class="small">${[0,1,2].slice(0,st.done?3:st.hint).map(i=>`O ${SHN[i]} pesa ${B.w[i]}.`).join(' ')}</p>`:''}
+ ${st.done?`<div class="ok">${st.gave?'A resposta era '+B.ans+'.':'Exato: '+B.ans+'.'}</div>`+rateBox('b')+giveRow():`<label for="bal">Sua resposta</label><input id="bal" type="number" inputmode="numeric"><div class="row"><button class="acc" data-act="bguess">Tentar</button>${st.hint<2?'<button class="ghost" data-act="bhint">Revelar um peso</button>':''}</div>${st.tries.length?`<div class="tries">${st.tries.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}`+giveRow('bgive','Ver resposta')}`},
+
+out(){return top()+end('Pronto. Pode ir.','Você veio, pegou o que precisava. O Porto não vai te mandar notificação para voltar.')}
+};
+
+function end(h,p){return `<div class="end"><svg viewBox="0 0 150 110" aria-hidden="true"><rect x="0" y="78" width="150" height="32" fill="var(--sea2)"/><path d="M28 78h70l-10 16H40z" fill="var(--sea)"/><path d="M63 30v48" stroke="var(--ink)" stroke-width="3"/><path d="M65 32l30 40H65z" fill="#ff6b4a"/><circle cx="122" cy="26" r="12" fill="#ffd27a"/></svg><p class="q">${h}</p><p>${p}</p><div class="row" style="justify-content:center"><button class="ghost" data-go="home">Escolher outra coisa</button></div></div>`}
+
+function timerView(title,sub){return `<p class="small">Cronômetro de ${arg.min} min</p><p class="q">${title}</p><div class="timer"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="96" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="arc" cx="110" cy="110" r="96" fill="none" stroke="var(--acc)" stroke-width="12" stroke-linecap="round" stroke-dasharray="603" stroke-dashoffset="0" transform="rotate(-90 110 110)"/><text x="110" y="122" text-anchor="middle" class="t" fill="currentColor" id="tt"></text></svg></div><p style="text-align:center">${sub}</p><div class="row" style="justify-content:center"><button class="ghost" data-act="stop">Encerrar antes</button></div>`}
+
+function runTimer(done){const endAt=arg.endAt;const f=()=>{const left=Math.max(0,endAt-Date.now()),tot=arg.min*6e4;const s=Math.ceil(left/1000);const t=document.getElementById('tt'),a=document.getElementById('arc');if(t)t.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(a)a.setAttribute('stroke-dashoffset',String(603*(1-left/tot)));if(left<=0){clearInterval(tick);done()}};f();tick=setInterval(f,500)}
+
+function toast(m){let t=app.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';app.appendChild(t)}t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
+function durSel(){const b=app.querySelector('#durs .sel');return b?+b.dataset.dur:10}
+function waUpdate(){const m=app.querySelector('#msg'),a=app.querySelector('#wa');if(m&&a)a.href='https://wa.me/?text='+encodeURIComponent(m.value)}
+
+function render(){app.innerHTML=V[view]();
+ if((view==='mer'||view==='com')&&arg&&arg.run)runTimer(()=>view==='mer'?go('merNote',{topic:arg.topic}):go('out'));
+ if(view==='des'){const b=document.getElementById('breath'),bt=document.getElementById('bt');const endAt=Date.now()+18e4;let inn=false;const step=()=>{inn=!inn;b&&b.classList.toggle('in',inn)};setTimeout(step,50);let k=0;tick=setInterval(()=>{k++;if(k%8===0)step();const s=Math.max(0,Math.ceil((endAt-Date.now())/1000));if(bt)bt.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s<=0)go('out')},500)}
+ if(view==='gen')waUpdate();
+}
+
+function setNum(v){const n=arg.n,P=grade(n),st=gst(n);if(st.done||st.sel<0||st.sel in P.given)return;st.b[st.sel]=v;
+ st.started=true;if(st.b.every(Boolean)&&!conf(P,st.b).size)finish('g',st);save();render()}
+function chAct(a){
+ const k=curKey(),cs=k&&stOf(k);if(cs&&/^(p|b)/.test(a)&&a!=='pause')cs.started=true;
+ if(a==='ggive'){const n=arg.n,st=gst(n);st.b=grade(n).sol.slice();st.gave=true;finish('g',st)}
+ else if(a==='pclue')pst().shown++;
+ else if(a==='pletter')pst().letters++;
+ else if(a==='pgive'){const st=pst();st.gave=true;finish('p',st)}
+ else if(a==='pguess'){const st=pst(),g=app.querySelector('#guess').value.trim();if(!g)return true;if(norm(g)===norm(ponte()[0]))finish('p',st);else{st.tries.unshift(g);toast('Não é essa. Pense em outra.')}}
+ else if(a==='bhint')bst().hint++;
+ else if(a==='bgive'){const st=bst();st.gave=true;finish('b',st)}
+ else if(a==='bguess'){const st=bst(),g=app.querySelector('#bal').value.trim();if(!g)return true;if(+g===bal().ans)finish('b',st);else{st.tries.unshift(g);toast('Ainda não. Tente comparar duas linhas.')}}
+ else if(a==='more'){cs.asking=false;cs.ask=Math.ceil(cs.min)+20}
+ else if(a==='pause'){cs.asking=false;cs.ask=Math.ceil(cs.min)+20;save();go('out');return true}
+ else if(a==='export'){const txt=JSON.stringify(S.hist,null,1);navigator.clipboard?.writeText(txt).then(()=>toast('Copiado. Cole numa mensagem para quem está testando.'),()=>toast('Não consegui copiar.'));return true}
+ else return false;
+ save();render();const f=app.querySelector('#guess,#bal');if(f&&(a==='pguess'||a==='bguess'))f.focus();return true}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&(e.target.id==='guess'||e.target.id==='bal')){e.preventDefault();chAct(e.target.id==='guess'?'pguess':'bguess');return}
+ if(view==='g'&&!/INPUT|TEXTAREA/.test(e.target.tagName)){if(/^[1-9]$/.test(e.key)&&+e.key<=arg.n)setNum(+e.key);else if(/^(Backspace|Delete|0)$/.test(e.key))setNum(0)}});
+app.addEventListener('input',e=>{if(e.target.id==='msg')waUpdate()});
+app.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+ if(d.go){go(d.go,d.n?{n:+d.n}:null);return}
+ if('cell' in d){const st=gst(arg.n),x=+d.cell;if(!st.done&&!(x in grade(arg.n).given)){st.sel=x;save();render()}return}
+ if('num' in d){setNum(+d.num);return}
+ if(d.lv){const [k,l]=d.lv.split(':');TL()[k]=l;S.lv[k]=l;const c=CH();if(k==='p'&&c.p&&!c.p.started)delete c.p;save();k==='g'?go('g',{n:gn()}):render();return}
+ if(d.rate){const [k,v]=d.rate.split(':'),st=stOf(k),h=[...S.hist].reverse().find(x=>x.data===today()&&x.jogo===GAMES[k]);if(h)h.nota={f:'fácil demais',o:'no ponto',d:'difícil demais'}[v];
+  const i=ORD.indexOf(TL()[k]),ni=Math.max(0,Math.min(2,i+(v==='f'?1:v==='d'?-1:0)));S.lv[k]=ORD[ni];
+  st.rateMsg=ni!==i?`Anotado. Amanhã a ${GAMES[k]} vem no nível ${LV[ORD[ni]].toLowerCase()}. Dá para mudar quando quiser.`:v==='o'?'Anotado. Amanhã segue no mesmo nível.':`Anotado. Este já é o nível ${LV[ORD[ni]].toLowerCase()}, então amanhã segue nele.`;save();render();return}
+ if(d.dur){app.querySelectorAll('#durs button').forEach(x=>x.classList.toggle('sel',x===b));return}
+ if(d.topic){app.querySelector('#topic').value=d.topic;return}
+ if(d.person){app.querySelector('#pname').value=d.person;return}
+ if(d.open){const m=app.querySelector('#msg');m.value=OPENERS[+d.open]+' ';m.focus();waUpdate();return}
+ if(b.id==='wa'){const n=app.querySelector('#pname').value.trim();if(n&&!S.people.includes(n)){S.people.unshift(n);S.people=S.people.slice(0,8);save()}setTimeout(()=>go('out'),400);return}
+ const a=d.act;if(!a)return;
+ if(chAct(a))return;
+ if(a==='next'){const t=today();S.seen[t]=(S.seen[t]||0)+1;save();render()}
+ if(a==='dive'){const t=app.querySelector('#topic').value.trim();if(!t){toast('Escreva o assunto primeiro.');return}const m=durSel();go('mer',{run:1,topic:t,min:m,endAt:Date.now()+m*6e4})}
+ if(a==='saveNote'){const n=app.querySelector('#note').value.trim();if(n){S.dives.unshift({topic:arg.topic,note:n,date:today()});save()}go('out')}
+ if(a==='start'){const t=app.querySelector('#task').value.trim();if(!t){toast('Escreva o primeiro passo.');return}const m=durSel();go('com',{run:1,task:t,min:m,endAt:Date.now()+m*6e4})}
+ if(a==='stop'){view==='mer'?go('merNote',{topic:arg.topic}):go('out')}
+ if(a==='win'){const w=app.querySelector('#win');const t=w.value.trim();if(!t){toast('Escreva o que você fez.');return}S.wins.unshift({t,d:today()});save();toast('Guardado no seu pote.');render()}
+ if(a==='copy'){const m=app.querySelector('#msg').value;navigator.clipboard?.writeText(m).then(()=>toast('Copiado.'),()=>toast('Não consegui copiar.'))}
+});
+
+document.getElementById('map').innerHTML=`<div class="mrow h"><div>Necessidade</div><div>Como a rede social explora</div><div>Como o Porto atende</div></div>`+MAP.map(r=>`<div class="mrow"><div><b>${r[0]}</b><span class="who">${r[1]}</span></div><div>${r[2]}</div><div class="fix">${r[3]}</div></div>`).join('');
+
+const h=window.claude?.hot;
+const start=d=>{if(d&&d.view&&V[d.view]){view=d.view;arg=d.arg??null}render()};
+h?.ready?h.ready(start):start(h?.data??{});
+}
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body>
+</html>
