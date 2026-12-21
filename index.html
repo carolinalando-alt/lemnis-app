@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0f4c5c">
+<meta name="theme-color" content="#3a3fb4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Porto">
+<meta name="apple-mobile-web-app-title" content="Lemnis">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<title>Porto</title>
-<meta name="claude:search" content="Protótipo de aplicativo sem feed nem algoritmo: a pessoa escolhe o que veio buscar (novidade, mergulho num interesse, falar com alguém, descansar, registrar uma conquista ou começar uma tarefa) e recebe uma sessão com começo, meio e fim. Há também três desafios diários (grade de lógica, palavra escondida e balança de pesos), sem cronômetro nem sequência de dias. Abaixo do app, uma tabela relaciona cada necessidade ao mecanismo da rede social que a explora e à escolha de design que a atende sem prender.">
+<title>Lemnis</title>
+<meta name="claude:search" content="Lemnis, protótipo de aplicativo sem feed nem algoritmo: a pessoa escolhe o que veio buscar (novidade, mergulho num interesse, falar com alguém, descansar, registrar uma conquista ou começar uma tarefa) e recebe uma sessão com começo, meio e fim. Há também três desafios diários (grade de lógica, palavra escondida e balança de pesos), sem cronômetro nem sequência de dias. Abaixo do app, uma tabela relaciona cada necessidade ao mecanismo da rede social que a explora e à escolha de design que a atende sem prender.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1f27);--ink:light-dark(#0f2f3a,#e8f1f2);--sea:light-dark(#0f4c5c,#0f4c5c);--sea2:light-dark(#d9ecee,#123642);--soft:light-dark(#5b7680,#9fb7bd);--acc:#ff6b4a;--card:light-dark(#f3f8f8,#10303b);--line:light-dark(#d3e2e4,#1f4653)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121326);--ink:light-dark(#17182b,#eceefa);--sea:light-dark(#3a3fb4,#5a60d6);--sea2:light-dark(#e6e6fb,#23254a);--soft:light-dark(#5d6078,#a8abc6);--acc:#ff5f4e;--card:light-dark(#f5f5fc,#1a1c36);--line:light-dark(#dcdcee,#2e3158);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--blobs:radial-gradient(38% 48% at 14% 18%,#ff5f6d,transparent 70%),radial-gradient(34% 44% at 52% 6%,#ffb04a,transparent 70%),radial-gradient(36% 46% at 90% 26%,#ffe15c,transparent 70%),radial-gradient(44% 54% at 12% 82%,#2fd39a,transparent 70%),radial-gradient(48% 58% at 62% 72%,#3d7bff,transparent 70%),radial-gradient(40% 50% at 98% 96%,#9b5cff,transparent 70%),radial-gradient(30% 40% at 42% 42%,#5fc8ff,transparent 70%)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -24,17 +24,22 @@ body{background:var(--bg);color:var(--ink);font:16.5px/1.55 "Atkinson Hyperlegib
 h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;margin:0}
 .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-header.band{background:var(--sea);color:#fff;padding-bottom:0}
+header.band{position:relative;overflow:hidden;isolation:isolate;background:light-dark(#e9e5ff,#17183a);color:var(--ink);padding-bottom:0}
+header.band::before{content:"";position:absolute;inset:-10%;z-index:-2;background:var(--blobs);filter:blur(28px);opacity:.75}
+:root[data-theme=dark] header.band::before{opacity:.35}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) header.band::before{opacity:.35}}
+header.band::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--grain);opacity:.5;mix-blend-mode:overlay;pointer-events:none}
+.mark{display:inline-block;width:28px;height:28px;border-radius:9px;background:var(--grain),var(--blobs),#dcd6ff;flex:none}
 header h1{font-size:clamp(34px,5vw,52px)}
-header .wrap>p{max-width:62ch;margin:.6em 0 0;color:#cfe5e8}
+header .wrap>p{max-width:62ch;margin:.6em 0 0}
 .stage{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start;margin-top:28px}
 @media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
-.phone{background:var(--bg);color:var(--ink);border-radius:28px 28px 0 0;min-height:640px;padding:22px 20px 28px;box-shadow:0 -8px 40px rgba(0,0,0,.25);position:relative}
-.side{color:#e4f1f3;padding-bottom:40px}
-.side h2{font-size:26px;color:#fff;margin-bottom:10px}
+.phone{background:var(--bg);color:var(--ink);border-radius:28px 28px 0 0;min-height:640px;padding:22px 20px 28px;box-shadow:0 -8px 40px rgba(30,20,80,.18);position:relative}
+.side{padding:22px 24px 26px;margin-bottom:40px;background:light-dark(rgba(255,255,255,.72),rgba(18,19,38,.72));border-radius:22px}
+.side h2{font-size:26px;margin-bottom:10px}
 .side ul{padding-left:1.1em;margin:0}
 .side li{margin:.45em 0;max-width:60ch}
-.side b{color:#fff}
+
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:18px}
 .logo{font:700 22px Outfit,sans-serif;display:flex;align-items:center;gap:8px}
 .meter{font-size:13.5px;color:var(--soft);text-align:right}
@@ -92,10 +97,9 @@ label{font-weight:700;display:block;margin:14px 0 6px}
 .caveats p{margin:0;max-width:60ch}
 .toast{position:absolute;left:20px;right:20px;bottom:16px;background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:12px;font-size:14.5px;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.on{opacity:1}
-/* Instalado na tela inicial: só o app, em tela cheia */
 @media (display-mode: standalone){
  header.band{background:var(--bg);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
- header .wrap>h1,header .wrap>p,.side,.why{display:none}
+ header.band::before,header.band::after,header .wrap>h1,header .wrap>p,.side,.why{display:none}
  .stage{display:block;margin:0}
  .phone{border-radius:0;box-shadow:none;min-height:100vh;max-width:560px;margin:0 auto;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
  .toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
@@ -124,13 +128,44 @@ label{font-weight:700;display:block;margin:14px 0 6px}
 .hub .need{min-height:auto;margin-bottom:10px;width:100%}
 .hub .st{float:right;font-size:13px;color:var(--soft)}
 .hub .st.done{color:var(--acc);font-weight:700}
+.wboard{display:grid;gap:6px;margin:14px auto;max-width:340px}
+.wrow{display:grid;gap:6px}
+.wt{aspect-ratio:1;display:grid;place-items:center;font:700 clamp(20px,6vw,28px) Outfit,sans-serif;text-transform:uppercase;border-radius:12px;border:2px solid var(--line);background:var(--bg)}
+.wt.f{border-color:var(--ink)}
+.s2{background:var(--sea);border-color:var(--sea);color:#fff}
+.s1{background:var(--acc);border-color:var(--acc);color:#fff}
+.s0{background:transparent;border:2px dashed var(--line);color:var(--soft)}
+.kb{display:grid;gap:6px;margin-top:10px;touch-action:manipulation}
+.kr{display:flex;gap:5px;justify-content:center}
+.kr button{flex:1 1 0;min-width:0;padding:0;min-height:50px;border-radius:10px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);font:700 17px Outfit,sans-serif;text-transform:uppercase}
+.kr button.w{flex:1.6 1 0;font-size:14px;text-transform:none}
+.kr button.s2,.kr button.s1{color:#fff}
+.kr button.s0{opacity:.45}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--soft);margin:4px 0}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.art{font-size:17px;line-height:1.6}
+.art h2{font-size:22px;margin:1.2em 0 .4em}
+.art h3{font-size:18px;margin:1em 0 .3em}
+.art p{margin:.6em 0}
+.art img{max-width:100%;border-radius:14px;display:block;margin:6px 0 10px}
+.wl{background:none;border:0;padding:0;min-height:0;color:var(--sea);text-decoration:underline;font:inherit;display:inline;border-radius:0;cursor:pointer}
+:root[data-theme=dark] .wl{color:#8fd0d6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wl{color:#8fd0d6}}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0 10px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.bar .tl{height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar .tl i{display:block;height:100%;background:var(--acc);width:0}
+.path{font-size:13.5px;color:var(--soft);margin:6px 0 0}
+.path button{background:none;border:0;padding:0 2px;min-height:32px;color:var(--soft);text-decoration:underline;font:inherit}
+.res{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0}
+.res b{display:block;font-family:Outfit,sans-serif;font-size:17px}
+.res span{font-size:14px;color:var(--soft)}
 </style>
 </head>
 <body>
 <header class="band">
  <div class="wrap">
-  <h1>Porto</h1>
-  <p>Um lugar para atracar, pegar o que você veio buscar e ir embora. Sem feed, sem algoritmo, sem notificação. Cada visita tem fim.</p>
+  <h1>Lemnis</h1>
+  <p>Pegue o que você veio buscar e siga o seu dia. Sem feed, sem algoritmo, sem notificação. Cada visita tem fim.</p>
   <div class="stage">
    <div class="phone" id="app" aria-live="polite"></div>
    <div class="side">
@@ -142,7 +177,7 @@ label{font-weight:700;display:block;margin:14px 0 6px}
      <li><b>Sem curtidas, sem contadores de outras pessoas.</b> A validação vem do seu próprio registro de conquistas e de conversas reais.</li>
      <li><b>O app mostra quanto tempo você passou nele</b>, sem esconder.</li>
     </ul>
-    <p class="small" style="color:#a9cdd2;margin-top:18px">Protótipo: o que você escreve fica só neste navegador.</p>
+    <p class="small" style="margin-top:18px">Protótipo: o que você escreve fica só neste navegador.</p>
    </div>
   </div>
  </div>
@@ -216,16 +251,16 @@ const dayNo=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z]/g,'');
 const CH=()=>{const d=today();if(!S.ch||!S.ch[d])S.ch={[d]:{}};return S.ch[d]};
 const GC={};
-const LV={l:'Leve',m:'Médio',p:'Pesado'},ORD=['l','m','p'],GAMES={g:'Grade',p:'Ponte',b:'Balança'};
-S.lv=S.lv||{g:'m',p:'m',b:'m'};S.hist=S.hist||[];
+const LV={l:'Leve',m:'Médio',p:'Pesado'},ORD=['l','m','p'],GAMES={g:'Grade',c:'Cofre',b:'Balança'};
+S.lv=S.lv||{g:'m',c:'m',b:'m'};S.lv.c=S.lv.c||'m';S.hist=S.hist||[];
 // o nível de hoje fica fixo depois de aberto; mudanças pela avaliação valem para amanhã
-const TL=()=>{const c=CH();return c.lv||(c.lv={...S.lv})};
+const TL=()=>{const c=CH();if(!c.lv)c.lv={...S.lv};if(!c.lv.c)c.lv.c=S.lv.c;return c.lv};
 const gn=()=>({l:4,m:5,p:6})[TL().g];
-const stOf=k=>k==='g'?gst(gn()):k==='p'?pst():bst();
-const curKey=()=>view==='g'?'g':view==='p'?'p':view==='b'?'b':null;
+const stOf=k=>k==='g'?gst(gn()):k==='c'?cst():bst();
+const curKey=()=>view==='g'?'g':view==='c'?'c':view==='b'?'b':null;
 function lvChips(k){const st=stOf(k);if(st.started||st.done)return `<p class="small">Nível ${LV[TL()[k]].toLowerCase()}</p>`;
  return `<div class="chips" style="margin:4px 0 10px">${ORD.map(l=>`<button data-lv="${k}:${l}" class="${TL()[k]===l?'sel':''}">${LV[l]}</button>`).join('')}</div>`}
-function finish(k,st){st.done=true;const hints=k==='p'?st.shown-(st.lv==='l'?2:1)+st.letters:k==='b'?st.hint:0;
+function finish(k,st){st.done=true;const hints=k==='b'?st.hint:0;
  S.hist.push({data:today(),jogo:GAMES[k],nivel:LV[TL()[k]],resolvido:!st.gave,dicas:hints,minutos:Math.round(st.min||0),tentativas:(st.tries||[]).length,nota:null});S.hist=S.hist.slice(-120)}
 function rateBox(k){const st=stOf(k);if(st.rateMsg)return `<p class="small">${st.rateMsg}</p>`;
  return `<p style="font-weight:700;margin:14px 0 6px">Como foi a dificuldade?</p><div class="chips">${[['f','Fácil demais'],['o','No ponto'],['d','Difícil demais']].map(([v,t])=>`<button data-rate="${k}:${v}">${t}</button>`).join('')}</div>`}
@@ -250,42 +285,18 @@ function conf(P,b){const n=P.n,bad=new Set();for(let i=0;i<n;i++)for(let j=0;j<n
  if(b[i*n+j]&&b[i*n+j]===b[i*n+k]){bad.add(i*n+j);bad.add(i*n+k)}if(b[j*n+i]&&b[j*n+i]===b[k*n+i]){bad.add(j*n+i);bad.add(k*n+i)}}
  for(const q of P.cons){const x=b[q.a],y=b[q.b];if(x&&y&&(q.lt?x>=y:x<=y)){bad.add(q.a);bad.add(q.b)}}return bad}
 
-const PONTE=[
- ['Guarda',['___-roupa','___-sol','___-chuva']],['Flor',['___ de lis','couve-___','beija-___']],['Porta',['___-voz','___-malas','___-retrato']],
- ['Arco',['___-da-velha','___ e flecha','___-íris']],['Peixe',['___-boi','___-espada','___-palhaço']],['Caixa',["___ d'água",'___-preta','___ eletrônico']],
- ['Bem',['___-estar','___-vindo','___-te-vi']],['Meia',['___-idade','___-calça','___-noite']],['Quebra',['___-mar','___-molas','___-cabeça']],
- ['Passa',['___ de uva','___tempo','___porte']],['Cachorro',['vida de ___','___ do mato','___-quente']],['Lua',['meia ___','___ cheia','___ de mel']],
- ['Mão',['___ de vaca','___ boba','___ de obra']],['Ponto',['___ de ônibus','___ de vista','___ e vírgula']],['Amor',['___-próprio','___ platônico','___-perfeito']],
- ['Bola',['___ fora','___ de cristal','___ de neve']],['Céu',['___ da boca','___ estrelado','arranha-___']],['Cabeça',['___ de vento','___-dura','quebra-___']],
- ['Água',['___ benta','___-viva','___ de coco']],['Fogo',['___-fátuo','___ amigo','___ de artifício']],['Pão',['___ de ló','___-duro','___ de queijo']],
- ['Boca',['___ livre','___-de-leão','___ de siri']],['Olho',['___ de sogra','___ mágico','___ grande']],
- ['Bate',['___-volta','___-boca','___-papo']],['Pega',['___-varetas','___ ladrão','___-pega']],['Vira',['___ e mexe','___-casaca','___-lata']],
- ['Toca',['___ do coelho','___-fitas','___-discos']],['Cara',['___ metade','___ de pau','___ ou coroa']],['Banho',['___-maria','___ de loja','___ de sol']],
- ['Café',['___ pequeno','___ com leite','___ da manhã']],['Ovo',['___ de Colombo','___ frito','___ de Páscoa']],['Sal',['___ de frutas','___ grosso','___ a gosto']],
- ['Gol',['___ olímpico','___ de placa','___ contra']],['Pé',['___ de meia','___-frio','___ de moleque']],['Dor',['___ de cotovelo','___ de dente','___ de cabeça']],
- ['Chave',['___ de ouro','___ mestra','___ de fenda']],['Mesa',['___ de cabeceira','___ redonda','___ de bilhar']],['Cama',['___ de gato','___ elástica','___ de casal']],
- ['Bicho',['___ de sete cabeças','___-preguiça','___-papão']],['Fio',['___ condutor','___ da meada','___ dental']],['Tiro',['___ de meta','___ no pé','___ ao alvo']],
- ['Ar',['___ de mistério','___ livre','___-condicionado']],['Estrela',['___ de cinema','___ cadente','___-do-mar']],['Pimenta',['___ biquinho','___-do-reino','___ nos olhos dos outros']],
- ['Batata',['___ quente','___-doce','___ frita']],['Carta',['___ branca','___ na manga','___ de amor']],['Casa',['___ da mãe Joana','___ de marimbondo','___ própria']],
- ['Bolo',['dar um ___','___ de rolo','___ de fubá']],['Gelo',['___ baiano','___ seco','quebrar o ___']],['Fila',['___ indiana','furar ___','___ de espera']],
- ['Vela',['segurar ___','___ de ignição','barco a ___']],['Banco',['___ de areia','___ de reservas','___ de dados']],['Chão',['___ de fábrica','___ batido','perder o ___']],
- ['Nó',['___ cego','___ de marinheiro','___ na garganta']],['Ferro',['___ velho','mão de ___','___ de passar']],['Ouro',['___ de tolo','___ branco','bodas de ___']],
- ['Prata',['___ da casa','bodas de ___','medalha de ___']],['Leite',['___ de rosas','___ derramado','___ condensado']],['Coração',['___ de mãe','___ de pedra','___ partido']],
- ['Sangue',['___ bom','___ azul','___ frio']],['Tempo',['___ real','perda de ___','___ integral']],['Linha',['___ dura','___ do horizonte','___ de chegada']],
- ['Rede',['___ de pesca','___ de dormir','___ social']],['Sorte',['___ de principiante','golpe de ___','___ grande']],['Papel',['___ principal','___ de parede','___ higiênico']],
- ['Marca',['___-passo',"___ d'água",'___ registrada']],['Cobra',['___ criada','___-coral','___-cega']],['Rato',['___ de praia','___ de biblioteca','___ de academia']],
- ['Vaca',['___ de presépio','___ atolada','___ louca']],['Galinha',['___-d\'angola','___ caipira','___ dos ovos de ouro']],['Barriga',['___ da perna','empurrar com a ___','___ de aluguel']],
- ['Ponta',['___ de estoque','___-cabeça','___ do iceberg']],['Folha',['___ corrida','___ em branco','___ de pagamento']],['Carne',['___ de pescoço','___ e osso','___ de sol']],
- ['Arroz',['___ carreteiro','___ de festa','___-doce']],['Feijão',['___-fradinho','___ tropeiro','___ com arroz']],['Doce',['água ___','___ de abóbora','___ de leite']],
- ['Queijo',['___ coalho','___ minas','___ ralado']],['Sapo',['engolir ___','___-cururu','beijar o ___']],['Lobo',['___ do mar','___-guará','___ mau']],
- ['Peso',['___ morto','___ na consciência','___ pena']],['Sono',['___ dos justos','___ pesado','___ de beleza']],['Fim',['___ de papo','___ do mundo','___ de semana']],
- ['Hora',['___ H','___ do rush','___ extra']],['Dia',['___ útil','___ a ___','___ dos namorados']],['Noite',['___ de autógrafos','passar a ___ em claro','boa ___']],
- ['Mundo',['___ cão','___ afora','viver no ___ da lua']],['Bandeira',['dar ___','___ a meio mastro','___ branca']],['Placa',['___-mãe','gol de ___','___ de vídeo']],
- ['Pedra',['___ fundamental','___-sabão','___ no sapato']],['Areia',['___ demais pro seu caminhãozinho','___ movediça','castelo de ___']],['Onda',['pegar ___','___ verde','___ de calor']],
- ['Vento',['___ em popa','___ encanado','moinho de ___']],['Chuva',['___ de verão','___ ácida','___ de granizo']]];
-const ponte=()=>PONTE[(dayNo()*37)%PONTE.length];
-const pst=()=>{const c=CH(),l=TL().p;return c.p||(c.p={lv:l,shown:l==='l'?2:1,letters:0,tries:[]})};
-
+// Cofre: adivinhar a palavra secreta; cada letra diz se está no lugar certo, em outro lugar ou não existe
+const ANS={5:["mundo", "forma", "parte", "coisa", "livro", "hotel", "conta", "grupo", "lugar", "homem", "gente", "noite", "filme", "preço", "local", "valor", "curso", "corpo", "ponto", "filho", "volta", "terra", "texto", "vista", "campo", "claro", "vídeo", "ajuda", "carro", "tarde", "total", "lista", "venda", "certo", "papel", "feliz", "norte", "fácil", "linha", "amigo", "força", "idade", "causa", "livre", "fonte", "festa", "marca", "plano", "apoio", "manhã", "época", "junto", "forte", "longo", "cinco", "perto", "legal", "autor", "porta", "caixa", "único", "praia", "prova", "natal", "banco", "passo", "banda", "lindo", "ordem", "prazo", "baixo", "fundo", "comum", "viver", "levar", "menor", "jovem", "visão", "preto", "risco", "verde", "ontem", "ideia", "atual", "ouvir", "razão", "olhar", "setor", "tomar", "costa", "jogar", "mudar", "jeito", "leite", "longe", "custo", "pagar", "sonho", "tirar", "filha", "rádio", "ótimo", "faixa", "verão", "crise", "casal", "velho", "mente", "graça", "globo", "comer", "abrir", "igual", "chave", "capaz", "troca", "breve", "corte", "sorte", "renda", "motor", "saída", "andar", "banho", "cargo", "roupa", "serra", "carta", "turma", "bolsa", "sinal", "disco", "teste", "canal", "reino", "irmão", "pedir", "carne", "termo", "chuva", "álbum", "folha", "rosto", "parar", "líder", "praça", "barra", "perda", "aluno", "exame", "beijo", "vento", "etapa", "pegar", "chefe", "monte", "cheio", "resto", "queda", "carga", "pedra", "vinho", "dança", "vidro", "lazer", "museu", "clima", "achar", "dupla", "ferro", "rural", "placa", "ciclo", "senha", "oeste", "posto", "sério", "letra", "calor", "frase", "salão", "moral", "ponta", "prata", "humor", "metal", "botão", "canto", "toque", "dieta", "curto", "culpa", "palco", "padre", "rocha", "ponte", "ritmo", "aviso", "atriz", "áudio", "creme", "bloco", "forno", "regra", "samba", "peixe", "pasta", "sabor", "peito", "rapaz", "fluxo", "beira", "avião", "ficha", "poeta", "areia", "prato", "pista", "arroz", "limpo", "justo", "braço", "honra", "leste", "conto", "nação", "norma", "bomba", "acaso", "molho", "lutar", "greve", "calma", "poema", "fruto", "lucro", "fraco", "lavar", "noiva", "beber", "sítio", "golpe", "calça", "móvel", "pleno", "barco", "tinta", "pesca", "moeda", "fugir", "sócio", "subir", "salto", "noção", "vazio", "multa", "cinza", "milho", "louco", "virar", "turno", "senso", "torre", "metro", "nobre", "coroa", "culto", "firme", "falha", "ganho", "drama", "arena", "limão", "herói", "raiva", "bolso", "juízo", "morro", "lição", "colar", "lagoa", "tampa", "suave", "briga", "pizza", "cobre", "ácido", "missa", "navio", "fibra", "trigo", "nariz", "blusa", "manga", "cobra", "febre", "farol", "nuvem", "perna", "bicho", "fruta", "piada", "verbo", "chapa", "grade", "gasto", "lenda", "vapor", "curva", "pátio", "berço", "gripe", "piano", "gesto", "grito", "corda", "circo", "coral", "lento", "verso", "fogão", "freio", "dente", "bacia", "baile", "casca", "mover", "prado", "tecla", "cesta", "porco", "pausa", "ruído", "exato", "altar", "terço", "cinto", "cofre", "testa", "secar", "torta", "viola", "palma", "caldo", "duelo", "aroma", "tribo", "litro"],
+ 6:["cidade", "estado", "semana", "pessoa", "social", "centro", "número", "mulher", "música", "região", "escola", "espaço", "frente", "início", "acesso", "imagem", "modelo", "quarto", "ensino", "equipe", "evento", "estudo", "viagem", "código", "cabeça", "branco", "estilo", "futuro", "título", "guerra", "compra", "bairro", "jornal", "jardim", "defesa", "beleza", "efeito", "visita", "medida", "pedido", "cabelo", "cinema", "física", "origem", "humano", "cartão", "rápido", "médico", "altura", "normal", "desejo", "classe", "dúvida", "perfil", "parque", "motivo", "alegre", "sangue", "máximo", "padrão", "seguro", "quadro", "menina", "teatro", "abraço", "prazer", "diário", "marido", "guarda", "missão", "figura", "antigo", "pronto", "oferta", "aberto", "volume", "objeto", "comida", "resumo", "amanhã", "enorme", "direto", "tabela", "teoria", "mestre", "prêmio", "visual", "metade", "quente", "janela", "parede", "animal", "bonito", "começo", "jantar", "método", "década", "esposa", "menino", "índice", "triste", "grosso", "membro", "paixão", "errado", "almoço", "açúcar", "gênero", "debate", "dormir", "leitor", "oração", "tecido", "agenda", "poesia", "camisa", "chance", "limite", "morrer", "pacote", "painel", "salvar", "tarefa", "barato", "correr", "gostar", "garota", "câmera", "coluna", "canção", "servir", "básico", "cuidar", "alerta", "vencer", "prédio", "escala", "árvore", "trocar", "viajar", "coelho", "máxima", "colher", "brilho", "famoso", "cheiro", "núcleo", "rotina", "sombra", "treino", "rainha", "cadeia", "planta", "cantor", "perigo", "lógica", "garoto", "queijo", "trilha", "piloto", "rodada", "álcool", "doutor", "reação", "trecho", "escuro", "minuto", "tensão", "parada", "emoção", "violão", "cavalo", "urbano", "cantar", "chorar", "ensaio", "ameaça", "idioma", "adulto", "templo", "bebida", "filtro", "colega", "atleta", "margem", "camada", "frango", "panela", "terror", "azeite", "eterno", "aldeia", "doente", "perdão", "quadra", "choque", "atraso", "aposta", "relato", "avanço", "pedaço", "hábito", "remoto", "cebola", "xícara", "outono", "acervo", "mágico", "marrom", "buraco", "tomate", "charme", "batata", "namoro", "dançar", "inveja", "oceano", "pintar", "sapato", "tapete", "banana", "aranha", "barata", "ilusão", "músico", "cartaz", "quinze", "esfera", "boneca", "crença", "surgir", "dragão", "escada", "capela", "tanque", "brinde", "caneta", "sorrir", "toalha", "abrigo", "engano", "bronze", "enredo", "xadrez", "portão", "placar", "louvor", "pânico", "salada", "canela", "pensão", "antena", "fresco", "pressa", "tarifa", "chapéu", "fraude", "balcão", "vacina", "fumaça", "porção", "sertão", "desvio", "célula", "ângulo", "tronco", "troféu", "ritual", "horror", "lanche", "joelho", "poeira", "legado", "fígado", "espuma", "casaco", "cabine", "carvão", "alívio", "retiro", "agulha", "orelha", "pincel", "pintor", "sigilo", "frágil", "gentil", "veneno", "ventre", "macaco", "fôlego", "aurora", "mancha", "pureza", "pipoca", "escudo", "pirata"]};
+const CFG={l:{n:5,max:7},m:{n:5,max:6},p:{n:6,max:6}};
+const DICT={};
+function loadDict(n){if(DICT[n])return DICT[n];DICT[n]=fetch('palavras'+n+'.txt').then(r=>r.ok?r.text():Promise.reject()).then(t=>new Set(t.split('\n'))).catch(()=>null);return DICT[n]}
+const cfg=()=>CFG[cst().lv];
+const cofre=()=>{const {n}=cfg();const k='c'+n;if(!GC[k])GC[k]=shuf(ANS[n],rng(seedOf('cofre'+n)));const list=GC[k];return list[dayNo()%list.length]};
+const cst=()=>{const c=CH();return c.c||(c.c={lv:TL().c,tries:[],cur:''})};
+function score(g,a){const r=Array(a.length).fill(0),left={};[...a].forEach((ch,i)=>{if(g[i]===ch)r[i]=2;else left[ch]=(left[ch]||0)+1});
+ [...g].forEach((ch,i)=>{if(r[i]!==2&&left[ch]){r[i]=1;left[ch]--}});return r}
+function keyStates(a,tries){const k={};tries.forEach(g=>score(g,a).forEach((v,i)=>{const ch=g[i];k[ch]=Math.max(k[ch]??-1,v)}));return k}
 const det=m=>m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])-m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])+m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]);
 const dot=(v,w)=>v.reduce((a,k,i)=>a+k*w[i],0);
 // "atalho": a pergunta sai somando ou subtraindo no máximo duas linhas, com multiplicadores até k
@@ -311,7 +322,7 @@ setInterval(()=>{if(!document.hidden){const d=today();S.min[d]=(S.min[d]||0)+1/6
  const k=curKey();if(k){const st=stOf(k);if(!st.done&&st.started){st.min=(st.min||0)+1/6;if(st.min>=(st.ask||20)&&!st.asking){st.asking=true;save();render()}}}save();const m=document.getElementById('meter');if(m)m.textContent=meterText()}},10000);
 function meterText(){const m=Math.round(S.min[today()]||0);return m<1?'Hoje: menos de 1 min aqui':'Hoje: '+m+' min aqui'}
 
-function top(){return `<div class="top"><div class="logo"><svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3v20M8 10h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M4 17c0 6 5 9 11 9s11-3 11-9" stroke="#ff6b4a" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>Porto</div><div class="meter" id="meter">${meterText()}</div></div>`}
+function top(){return `<div class="top"><div class="logo"><span class="mark" aria-hidden="true"></span>Lemnis</div><div class="meter" id="meter">${meterText()}</div></div>`}
 const backBtn='<button class="back" data-go="home">← voltar</button>';
 
 function go(v,a){clearInterval(tick);tick=null;view=v;arg=a??null;render();window.claude?.hot?.snapshot?.(()=>({view,arg}))}
@@ -324,11 +335,15 @@ nov(){const d=today(),n=S.seen[d]||0;const base=Math.floor(Date.now()/864e5)*3;
  const f=FACTS[(base+n)%FACTS.length];
  return top()+backBtn+`<div class="dots">${[0,1,2].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div><p class="small">${n+1} de 3 hoje</p><div class="card"><h3>${f[0]}</h3><p style="margin:0">${f[1]}</p><div class="try"><b>Experimente:</b> ${f[2]}</div></div><div class="row"><button data-act="next">${n<2?'Próxima':'Terminar'}</button></div>`},
 
-mer(){if(arg&&arg.run)return top()+timerView('Mergulho em '+esc(arg.topic),'Quando acabar, anote uma coisa que você aprendeu.');
+mer(){if(arg&&arg.run&&arg.offline)return top()+timerView('Mergulho em '+esc(arg.topic),'Sem conteúdo agora. Pesquise do seu jeito e, no fim, anote uma coisa que aprendeu.');
+ if(arg&&arg.run){const cur=arg.path[arg.path.length-1];return top()+`<div class="bar"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="small">Mergulho em ${esc(arg.topic)} · <b id="tt"></b> restantes</span><button class="ghost" data-act="stop" style="min-height:38px;padding:6px 12px">Encerrar</button></div><div class="tl"><i id="tl"></i></div>${arg.path.length>1?`<p class="path">Caminho: ${arg.path.map((t,i)=>i<arg.path.length-1?`<button data-back="${i}">${esc(t)}</button> →`:`<b>${esc(t)}</b>`).join(' ')}</p>`:''}</div>
+ <h2 style="font-size:28px;margin:8px 0">${esc(cur)}</h2><div class="art" id="art"><p class="small">Carregando…</p></div>
+ <p class="small" style="margin-top:22px">Texto da Wikipédia, licença CC BY-SA 4.0. <a href="https://pt.wikipedia.org/wiki/${encodeURIComponent(cur.replace(/ /g,'_'))}" target="_blank" rel="noopener">Ver original</a></p>`}
+ if(arg&&arg.results)return top()+`<button class="back" data-go="mer">← mudar assunto</button><p class="q">${esc(arg.q)}</p><p class="small">Escolha por onde começar. Você vai ter ${arg.min} minutos.</p>${arg.results.length?arg.results.map((r,i)=>`<button class="res" data-art="${i}"><b>${esc(r.title)}</b><span>${esc(r.snippet)}</span></button>`).join(''):'<p>Não achei nada com esse nome. Tente outra palavra.</p>'}`;
  const past=[...new Set(S.dives.map(x=>x.topic))].slice(0,6);
- return top()+backBtn+`<p class="q">Em que você quer mergulhar?</p><label for="topic">Assunto</label><input id="topic" placeholder="ex.: trens japoneses, fungos, Taylor Swift" value="">${past.length?`<p class="small" style="margin:10px 0 6px">Seus assuntos</p><div class="chips">${past.map(p=>`<button data-topic="${esc(p)}">${esc(p)}</button>`).join('')}</div>`:''}<label>Quanto tempo, decidido agora</label><div class="chips" id="durs">${[15,25,45].map(m=>`<button data-dur="${m}" class="${m===25?'sel':''}">${m} min</button>`).join('')}</div><div class="row"><button class="acc" data-act="dive">Começar mergulho</button></div>${S.dives.length?`<p class="small" style="margin-top:20px">Últimas anotações</p><ul class="list">${S.dives.slice(0,4).map(x=>`<li>${esc(x.note)}<small>${esc(x.topic)} · ${esc(x.date)}</small></li>`).join('')}</ul>`:''}`},
+ return top()+backBtn+`<p class="q">Em que você quer mergulhar?</p><p class="small">O Lemnis busca o assunto na Wikipédia e você lê aqui dentro, pelo tempo que escolher.</p><label for="topic">Assunto</label><input id="topic" placeholder="ex.: trens japoneses, fungos, Taylor Swift" value="">${past.length?`<p class="small" style="margin:10px 0 6px">Seus assuntos</p><div class="chips">${past.map(p=>`<button data-topic="${esc(p)}">${esc(p)}</button>`).join('')}</div>`:''}<label>Quanto tempo, decidido agora</label><div class="chips" id="durs">${[15,25,45].map(m=>`<button data-dur="${m}" class="${m===25?'sel':''}">${m} min</button>`).join('')}</div><div class="row"><button class="acc" data-act="dive">Buscar</button></div>${S.dives.length?`<p class="small" style="margin-top:20px">Últimas anotações</p><ul class="list">${S.dives.slice(0,4).map(x=>`<li>${esc(x.note)}<small>${esc(x.topic)} · ${esc(x.date)}</small></li>`).join('')}</ul>`:''}`},
 
-merNote(){return top()+`<p class="q">Fim do mergulho.</p><label for="note">O que você aprendeu ou achou mais interessante sobre ${esc(arg.topic)}?</label><textarea id="note" placeholder="Uma frase já basta"></textarea><div class="row"><button data-act="saveNote">Guardar e sair</button><button class="ghost" data-go="out">Sair sem anotar</button></div>`},
+merNote(){return top()+`<p class="q">Fim do mergulho.</p><label for="note">O que você aprendeu ou achou mais interessante sobre ${esc(arg.topic)}?</label>${arg.path&&arg.path.length?`<p class="small">Você leu: ${arg.path.map(esc).join(', ')}</p>`:''}<textarea id="note" placeholder="Uma frase já basta"></textarea><div class="row"><button data-act="saveNote">Guardar e sair</button><button class="ghost" data-go="out">Sair sem anotar</button></div>`},
 
 gen(){const ppl=S.people;return top()+backBtn+`<p class="q">Com quem você quer falar?</p><label for="pname">Nome</label><input id="pname" placeholder="ex.: Ana, meu irmão" value="${esc(arg?.name||'')}">${ppl.length?`<div class="chips" style="margin-top:8px">${ppl.map(p=>`<button data-person="${esc(p)}">${esc(p)}</button>`).join('')}</div>`:''}<label for="msg">Mensagem</label><textarea id="msg" placeholder="Escreva aqui ou use uma sugestão"></textarea><div class="chips" style="margin-top:8px">${OPENERS.map((o,i)=>`<button data-open="${i}">${o}</button>`).join('')}</div><div class="row"><a class="btn acc" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Abrir no WhatsApp</a><button class="ghost" data-act="copy">Copiar</button></div><p class="small">O WhatsApp abre com a mensagem pronta. Você escolhe o contato lá.</p>`},
 
@@ -339,13 +354,13 @@ con(){return top()+backBtn+`<p class="q">O que você fez hoje que conta?</p><p c
 com(){if(arg&&arg.run)return top()+timerView(esc(arg.task),'Só isso por agora. O resto pode esperar.');
  return top()+backBtn+`<p class="q">Qual tarefa travou?</p><label for="task">Escreva o primeiro passo, bem pequeno</label><input id="task" placeholder="ex.: abrir o documento do relatório"><label>Por quanto tempo</label><div class="chips" id="durs">${[5,10,20].map(m=>`<button data-dur="${m}" class="${m===10?'sel':''}">${m} min</button>`).join('')}</div><div class="row"><button class="acc" data-act="start">Começar junto</button></div><p class="small">A tela fica aberta com a tarefa, como alguém trabalhando ao seu lado.</p>`},
 
-jog(){const c=CH(),L=TL(),G=c['g'+gn()];const all=G?.done&&c.p?.done&&c.b?.done;
+jog(){const c=CH(),L=TL(),G=c['g'+gn()];const all=G?.done&&c.c?.done&&c.b?.done;
  return top()+backBtn+`<p class="q">Desafio do dia</p><p class="small">Um de cada por dia, igual para todo mundo que abrir hoje. Sem cronômetro, sem sequência de dias, sem ranking. Leve o tempo que precisar; dica não tira ponto.</p><div class="hub" style="margin-top:14px">
  <button class="need" data-go="g" data-n="${gn()}">${stat(G)}<b>Grade</b><span>Lógica: números de 1 a ${gn()} e sinais de maior e menor. Nível ${LV[L.g].toLowerCase()}.</span></button>
- <button class="need" data-go="p">${stat(c.p)}<b>Ponte</b><span>Palavras: a palavra que completa as três expressões. Nível ${LV[L.p].toLowerCase()}.</span></button>
+ <button class="need" data-go="c">${stat(c.c)}<b>Cofre</b><span>Palavras: descubra a palavra secreta de ${CFG[L.c].n} letras. As cores dizem quais letras existem e onde. Nível ${LV[L.c].toLowerCase()}.</span></button>
  <button class="need" data-go="b">${stat(c.b)}<b>Balança</b><span>Números: quanto pesa cada forma. Nível ${LV[L.b].toLowerCase()}.</span></button></div>
  ${all?'<div class="ok">Os três de hoje estão feitos. Amanhã tem outros. Não há mais nada para destravar aqui hoje.</div><div class="row"><button data-go="out">Sair</button></div>':'<p class="small">Depois de cada desafio, você diz se foi fácil ou difícil, e o nível de amanhã se ajusta. Quem decide é você, não um algoritmo.</p>'}
- <details style="margin-top:18px"><summary class="small" style="cursor:pointer;min-height:44px;display:flex;align-items:center">Dados para teste (${S.hist.length} ${S.hist.length===1?'desafio':'desafios'})</summary><p class="small">Se você está testando o Porto, copie e envie para quem pediu. Inclui só data, nível, tempo, dicas e sua avaliação. Nada do que você escreveu nas outras áreas.</p><button class="ghost" data-act="export">Copiar dados dos desafios</button></details>`},
+ <details style="margin-top:18px"><summary class="small" style="cursor:pointer;min-height:44px;display:flex;align-items:center">Dados para teste (${S.hist.length} ${S.hist.length===1?'desafio':'desafios'})</summary><p class="small">Se você está testando o Lemnis, copie e envie para quem pediu. Inclui só data, nível, tempo, dicas e sua avaliação. Nada do que você escreveu nas outras áreas.</p><button class="ghost" data-act="export">Copiar dados dos desafios</button></details>`},
 
 g(){const n=arg.n,P=grade(n),st=gst(n),bad=conf(P,st.b);const tr=[...Array(2*n-1)].map((_,j)=>j%2?(n>5?'12px':'16px'):'minmax(0,54px)').join(' ');let h='';
  for(let i=0;i<2*n-1;i++)for(let j=0;j<2*n-1;j++){
@@ -357,11 +372,15 @@ g(){const n=arg.n,P=grade(n),st=gst(n),bad=conf(P,st.b);const tr=[...Array(2*n-1
  <div class="board" style="grid-template-columns:${tr};grid-template-rows:${tr}">${h}</div>
  ${st.done?`<div class="ok">${st.gave?'Esta é a solução.':'Resolvido. Esse era o de hoje.'}</div>`+rateBox('g')+giveRow():`<div class="pad">${[...Array(n)].map((_,i)=>`<button data-num="${i+1}">${i+1}</button>`).join('')}<button class="ghost" data-num="0">Apagar</button></div>${bad.size?'<p class="small" style="text-align:center">Os números sublinhados quebram alguma regra.</p>':''}`+giveRow('ggive','Ver solução')}`},
 
-p(){const [word,clues]=ponte(),st=pst(),A=norm(word),sh=st.done?3:st.shown;const gap=`<span class="gap" style="width:${A.length*.75+.6}em"></span>`;
- return top()+`<button class="back" data-go="jog">← desafios</button><p class="q">Ponte</p>${lvChips('p')}${askBox(st)}<p class="small">A mesma palavra completa as três expressões. ${st.lv==='l'?'Começa com duas pistas.':'Começa com uma pista.'} As outras você abre se precisar.${st.lv==='p'?' No pesado, não há dica de letra.':''}</p>
- <ul class="clues" style="margin-top:12px">${clues.slice(0,sh).map(c=>`<li>${esc(c).split('___').join(gap)}</li>`).join('')}</ul>
- <div class="boxes" aria-label="${A.length} letras">${[...A].map((ch,i)=>`<i>${st.done||i<st.letters?ch:''}</i>`).join('')}</div>
- ${st.done?`<div class="ok">${st.gave?'A palavra era':'Isso:'} ${esc(word)}.</div>`+rateBox('p')+giveRow():`<label for="guess">Sua resposta (${A.length} letras)</label><input id="guess" autocomplete="off" autocapitalize="characters"><div class="row"><button class="acc" data-act="pguess">Tentar</button>${sh<3?'<button class="ghost" data-act="pclue">Outra pista</button>':''}${st.lv!=='p'&&st.letters<A.length-1?'<button class="ghost" data-act="pletter">Uma letra</button>':''}</div>${st.tries.length?`<div class="tries">${st.tries.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}`+giveRow('pgive','Ver resposta')}`},
+c(){const st=cst(),{n,max}=cfg(),ans=cofre(),A=norm(ans).toLowerCase(),done=st.done;
+ const rows=[];for(let i=0;i<max;i++){const g=st.tries[i],isCur=!done&&i===st.tries.length,sc=g?score(g,A):null,txt=g||(isCur?st.cur:'');
+  rows.push(`<div class="wrow" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${[...Array(n)].map((_,j)=>{const ch=txt[j]||'',cl=sc?' s'+sc[j]:ch?' f':'';const lab=sc?['não tem','em outro lugar','lugar certo'][sc[j]]:'';return `<div class="wt${cl}" aria-label="${ch?ch+(lab?', '+lab:''):'vazio'}">${ch}</div>`}).join('')}</div>`)}
+ const ks=keyStates(A,st.tries);const key=ch=>`<button data-k="${ch}" class="${ks[ch]!==undefined?'s'+ks[ch]:''}">${ch}</button>`;
+ const kb=done?'':`<div class="kb"><div class="kr">${[...'qwertyuiop'].map(key).join('')}</div><div class="kr">${[...'asdfghjkl'].map(key).join('')}</div><div class="kr"><button class="w" data-k="enter">Tentar</button>${[...'zxcvbnm'].map(key).join('')}<button class="w" data-k="back" aria-label="Apagar">Apagar</button></div></div>`;
+ return top()+`<button class="back" data-go="jog">← desafios</button><p class="q">Cofre</p>${lvChips('c')}${askBox(st)}<p class="small">Descubra a palavra secreta de ${n} letras em até ${max} tentativas. Cada tentativa precisa ser uma palavra que existe. Acentos não contam.</p>
+ <div class="leg"><span><i class="s2"></i>lugar certo</span><span><i class="s1"></i>tem, em outro lugar</span><span><i style="border:2px dashed var(--line)"></i>não tem</span></div>
+ <div class="wboard">${rows.join('')}</div>
+ ${done?`<div class="ok">${st.gave?'A palavra era':'Abriu o cofre:'} ${esc(ans)}.</div>`+rateBox('c')+giveRow():kb+giveRow('cgive','Ver resposta')}`},
 
 b(){const B=bal(),st=bst();
  return top()+`<button class="back" data-go="jog">← desafios</button><p class="q">Balança</p>${lvChips('b')}${askBox(st)}<p class="small">Cada forma tem um peso inteiro, sempre o mesmo. As três linhas de cima são verdade. Descubra o peso de baixo.</p>
@@ -370,34 +389,66 @@ b(){const B=bal(),st=bst();
  ${st.hint||st.done?`<p class="small">${[0,1,2].slice(0,st.done?3:st.hint).map(i=>`O ${SHN[i]} pesa ${B.w[i]}.`).join(' ')}</p>`:''}
  ${st.done?`<div class="ok">${st.gave?'A resposta era '+B.ans+'.':'Exato: '+B.ans+'.'}</div>`+rateBox('b')+giveRow():`<label for="bal">Sua resposta</label><input id="bal" type="number" inputmode="numeric"><div class="row"><button class="acc" data-act="bguess">Tentar</button>${st.hint<2?'<button class="ghost" data-act="bhint">Revelar um peso</button>':''}</div>${st.tries.length?`<div class="tries">${st.tries.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}`+giveRow('bgive','Ver resposta')}`},
 
-out(){return top()+end('Pronto. Pode ir.','Você veio, pegou o que precisava. O Porto não vai te mandar notificação para voltar.')}
+out(){return top()+end('Pronto. Pode ir.','Você veio, pegou o que precisava. O Lemnis não vai te mandar notificação para voltar.')}
 };
 
-function end(h,p){return `<div class="end"><svg viewBox="0 0 150 110" aria-hidden="true"><rect x="0" y="78" width="150" height="32" fill="var(--sea2)"/><path d="M28 78h70l-10 16H40z" fill="var(--sea)"/><path d="M63 30v48" stroke="var(--ink)" stroke-width="3"/><path d="M65 32l30 40H65z" fill="#ff6b4a"/><circle cx="122" cy="26" r="12" fill="#ffd27a"/></svg><p class="q">${h}</p><p>${p}</p><div class="row" style="justify-content:center"><button class="ghost" data-go="home">Escolher outra coisa</button></div></div>`}
+function end(h,p){return `<div class="end"><div aria-hidden="true" style="width:132px;height:132px;margin:0 auto;border-radius:40% 60% 55% 45%/50% 45% 55% 50%;background:var(--grain),var(--blobs),#dcd6ff"></div><p class="q">${h}</p><p>${p}</p><div class="row" style="justify-content:center"><button class="ghost" data-go="home">Escolher outra coisa</button></div></div>`}
 
 function timerView(title,sub){return `<p class="small">Cronômetro de ${arg.min} min</p><p class="q">${title}</p><div class="timer"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="96" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="arc" cx="110" cy="110" r="96" fill="none" stroke="var(--acc)" stroke-width="12" stroke-linecap="round" stroke-dasharray="603" stroke-dashoffset="0" transform="rotate(-90 110 110)"/><text x="110" y="122" text-anchor="middle" class="t" fill="currentColor" id="tt"></text></svg></div><p style="text-align:center">${sub}</p><div class="row" style="justify-content:center"><button class="ghost" data-act="stop">Encerrar antes</button></div>`}
 
-function runTimer(done){const endAt=arg.endAt;const f=()=>{const left=Math.max(0,endAt-Date.now()),tot=arg.min*6e4;const s=Math.ceil(left/1000);const t=document.getElementById('tt'),a=document.getElementById('arc');if(t)t.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(a)a.setAttribute('stroke-dashoffset',String(603*(1-left/tot)));if(left<=0){clearInterval(tick);done()}};f();tick=setInterval(f,500)}
+function runTimer(done){const endAt=arg.endAt;const f=()=>{const left=Math.max(0,endAt-Date.now()),tot=arg.min*6e4;const s=Math.ceil(left/1000);const t=document.getElementById('tt'),a=document.getElementById('arc');if(t)t.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(a)a.setAttribute('stroke-dashoffset',String(603*(1-left/tot)));const l=document.getElementById('tl');if(l)l.style.width=(100*(1-left/tot))+'%';if(left<=0){clearInterval(tick);done()}};f();tick=setInterval(f,500)}
 
+// ---- Wikipédia: só texto e links internos; nada do HTML de fora entra sem passar pelo filtro ----
+const WK='https://pt.wikipedia.org/w/api.php?format=json&formatversion=2&origin=*&';
+const plain=h=>new DOMParser().parseFromString(h,'text/html').body.textContent;
+function wikiSearch(q){return fetch(WK+'action=query&list=search&srlimit=6&srsearch='+encodeURIComponent(q)).then(r=>r.json()).then(j=>j.query.search.map(x=>({title:x.title,snippet:plain(x.snippet)+'…'})))}
+const ARTC={};
+const STOPH=/^(Referências|Notas|Ver também|Ligações externas|Bibliografia|Leitura adicional|Fontes)/i;
+function cleanArt(html){const doc=new DOMParser().parseFromString(html,'text/html');const root=doc.querySelector('.mw-parser-output')||doc.body;
+ root.querySelectorAll('table,style,script,link,sup,.reference,.mw-references-wrap,.navbox,.metadata,.mw-editsection,.hatnote,.thumb,figure,.infobox,.toc,#toc,.noprint,.ambox,.mw-empty-elt,img,math,.mwe-math-element').forEach(e=>e.remove());
+ const out=document.createDocumentFragment(),OK={P:1,H2:1,H3:1,UL:1,OL:1,LI:1,B:1,STRONG:1,I:1,EM:1,BLOCKQUOTE:1};
+ const copy=(n,to)=>{for(const c of n.childNodes){if(c.nodeType===3){to.appendChild(document.createTextNode(c.textContent));continue}if(c.nodeType!==1)continue;
+  if(c.tagName==='A'){const h=c.getAttribute('href')||'';const m=h.match(/^\/wiki\/([^#?]+)/);const t=m&&decodeURIComponent(m[1]).replace(/_/g,' ');
+   if(t&&!/^[^ ]+:/.test(t)){const b=document.createElement('button');b.className='wl';b.dataset.wiki=t;b.textContent=c.textContent;to.appendChild(b)}else to.appendChild(document.createTextNode(c.textContent));continue}
+  if(OK[c.tagName]){const e=document.createElement(c.tagName);copy(c,e);to.appendChild(e)}else copy(c,to)}};
+ for(const el of [...root.children]){const h=el.matches('h2,div.mw-heading2')?el.textContent.trim():'';if(h&&STOPH.test(h))break;
+  if(el.matches('div.mw-heading')){const hh=el.querySelector('h2,h3');if(hh){const e=document.createElement(hh.tagName);e.textContent=hh.textContent;out.appendChild(e)}continue}
+  if(OK[el.tagName]){const e=document.createElement(el.tagName);copy(el,e);if(e.textContent.trim())out.appendChild(e)}}
+ return out}
+function loadArt(title){const box=document.getElementById('art');if(!box)return;
+ const show=d=>{const b=document.getElementById('art');if(!b)return;b.replaceChildren();if(d.img){const im=document.createElement('img');im.src=d.img;im.alt='';b.appendChild(im)}b.appendChild(d.frag.cloneNode(true))};
+ if(ARTC[title]){show(ARTC[title]);return}
+ Promise.all([fetch(WK+'action=parse&prop=text&redirects=1&disableeditsection=1&disabletoc=1&page='+encodeURIComponent(title)).then(r=>r.json()),
+  fetch('https://pt.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(title.replace(/ /g,'_'))).then(r=>r.ok?r.json():{}).catch(()=>({}))])
+ .then(([j,sm])=>{if(!j.parse)throw 0;ARTC[title]={frag:cleanArt(j.parse.text),img:sm.thumbnail?.source||''};show(ARTC[title])})
+ .catch(()=>{const b=document.getElementById('art');if(b)b.innerHTML='<p>Não consegui carregar este artigo. Confira a internet ou volte e escolha outro.</p>'})}
 function toast(m){let t=app.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';app.appendChild(t)}t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
 function durSel(){const b=app.querySelector('#durs .sel');return b?+b.dataset.dur:10}
 function waUpdate(){const m=app.querySelector('#msg'),a=app.querySelector('#wa');if(m&&a)a.href='https://wa.me/?text='+encodeURIComponent(m.value)}
 
 function render(){app.innerHTML=V[view]();
- if((view==='mer'||view==='com')&&arg&&arg.run)runTimer(()=>view==='mer'?go('merNote',{topic:arg.topic}):go('out'));
+ if((view==='mer'||view==='com')&&arg&&arg.run)runTimer(()=>view==='mer'?go('merNote',{topic:arg.topic,path:arg.path}):go('out'));
+ if(view==='mer'&&arg&&arg.run&&!arg.offline)loadArt(arg.path[arg.path.length-1]);
  if(view==='des'){const b=document.getElementById('breath'),bt=document.getElementById('bt');const endAt=Date.now()+18e4;let inn=false;const step=()=>{inn=!inn;b&&b.classList.toggle('in',inn)};setTimeout(step,50);let k=0;tick=setInterval(()=>{k++;if(k%8===0)step();const s=Math.max(0,Math.ceil((endAt-Date.now())/1000));if(bt)bt.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s<=0)go('out')},500)}
  if(view==='gen')waUpdate();
+ if(view==='c')loadDict(cfg().n);
 }
 
+async function cKey(k){const st=cst();if(st.done)return;const {n,max}=cfg();
+ if(k==='back')st.cur=st.cur.slice(0,-1);
+ else if(k==='enter'){if(st.cur.length<n){toast('Faltam letras.');return}
+  const g=st.cur,A=norm(cofre()).toLowerCase();const dict=await loadDict(n);
+  if(dict&&!dict.has(g)&&g!==A){toast('Não conheço essa palavra. Tente outra.');return}
+  st.tries.push(g);st.cur='';st.started=true;
+  if(g===A)finish('c',st);else if(st.tries.length>=max){st.gave=true;finish('c',st)}}
+ else if(/^[a-z]$/.test(k)&&st.cur.length<n)st.cur+=k;
+ save();render()}
 function setNum(v){const n=arg.n,P=grade(n),st=gst(n);if(st.done||st.sel<0||st.sel in P.given)return;st.b[st.sel]=v;
  st.started=true;if(st.b.every(Boolean)&&!conf(P,st.b).size)finish('g',st);save();render()}
 function chAct(a){
- const k=curKey(),cs=k&&stOf(k);if(cs&&/^(p|b)/.test(a)&&a!=='pause')cs.started=true;
+ const k=curKey(),cs=k&&stOf(k);if(cs&&/^(c|b)/.test(a)&&a!=='pause')cs.started=true;
  if(a==='ggive'){const n=arg.n,st=gst(n);st.b=grade(n).sol.slice();st.gave=true;finish('g',st)}
- else if(a==='pclue')pst().shown++;
- else if(a==='pletter')pst().letters++;
- else if(a==='pgive'){const st=pst();st.gave=true;finish('p',st)}
- else if(a==='pguess'){const st=pst(),g=app.querySelector('#guess').value.trim();if(!g)return true;if(norm(g)===norm(ponte()[0]))finish('p',st);else{st.tries.unshift(g);toast('Não é essa. Pense em outra.')}}
+ else if(a==='cgive'){const st=cst();st.gave=true;finish('c',st)}
  else if(a==='bhint')bst().hint++;
  else if(a==='bgive'){const st=bst();st.gave=true;finish('b',st)}
  else if(a==='bguess'){const st=bst(),g=app.querySelector('#bal').value.trim();if(!g)return true;if(+g===bal().ans)finish('b',st);else{st.tries.unshift(g);toast('Ainda não. Tente comparar duas linhas.')}}
@@ -407,34 +458,40 @@ function chAct(a){
  else return false;
  save();render();const f=app.querySelector('#guess,#bal');if(f&&(a==='pguess'||a==='bguess'))f.focus();return true}
 document.addEventListener('keydown',e=>{
- if(e.key==='Enter'&&(e.target.id==='guess'||e.target.id==='bal')){e.preventDefault();chAct(e.target.id==='guess'?'pguess':'bguess');return}
+ if(e.key==='Enter'&&e.target.id==='bal'){e.preventDefault();chAct('bguess');return}
+ if(view==='c'&&!/INPUT|TEXTAREA/.test(e.target.tagName)&&!e.metaKey&&!e.ctrlKey&&!e.altKey){const k=norm(e.key).toLowerCase();if(e.key==='Enter'){e.preventDefault();cKey('enter')}else if(e.key==='Backspace'){e.preventDefault();cKey('back')}else if(/^[a-z]$/.test(k)&&e.key.length===1)cKey(k);return}
  if(view==='g'&&!/INPUT|TEXTAREA/.test(e.target.tagName)){if(/^[1-9]$/.test(e.key)&&+e.key<=arg.n)setNum(+e.key);else if(/^(Backspace|Delete|0)$/.test(e.key))setNum(0)}});
 app.addEventListener('input',e=>{if(e.target.id==='msg')waUpdate()});
 app.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
  if(d.go){go(d.go,d.n?{n:+d.n}:null);return}
  if('cell' in d){const st=gst(arg.n),x=+d.cell;if(!st.done&&!(x in grade(arg.n).given)){st.sel=x;save();render()}return}
  if('num' in d){setNum(+d.num);return}
- if(d.lv){const [k,l]=d.lv.split(':');TL()[k]=l;S.lv[k]=l;const c=CH();if(k==='p'&&c.p&&!c.p.started)delete c.p;save();k==='g'?go('g',{n:gn()}):render();return}
+ if(d.k){cKey(d.k);return}
+ if(d.lv){const [k,l]=d.lv.split(':');TL()[k]=l;S.lv[k]=l;const c=CH();if(k==='c'&&c.c&&!c.c.started)delete c.c;save();k==='g'?go('g',{n:gn()}):render();return}
  if(d.rate){const [k,v]=d.rate.split(':'),st=stOf(k),h=[...S.hist].reverse().find(x=>x.data===today()&&x.jogo===GAMES[k]);if(h)h.nota={f:'fácil demais',o:'no ponto',d:'difícil demais'}[v];
   const i=ORD.indexOf(TL()[k]),ni=Math.max(0,Math.min(2,i+(v==='f'?1:v==='d'?-1:0)));S.lv[k]=ORD[ni];
-  st.rateMsg=ni!==i?`Anotado. Amanhã a ${GAMES[k]} vem no nível ${LV[ORD[ni]].toLowerCase()}. Dá para mudar quando quiser.`:v==='o'?'Anotado. Amanhã segue no mesmo nível.':`Anotado. Este já é o nível ${LV[ORD[ni]].toLowerCase()}, então amanhã segue nele.`;save();render();return}
+  st.rateMsg=ni!==i?`Anotado. Amanhã, ${GAMES[k]} vem no nível ${LV[ORD[ni]].toLowerCase()}. Dá para mudar quando quiser.`:v==='o'?'Anotado. Amanhã segue no mesmo nível.':`Anotado. Este já é o nível ${LV[ORD[ni]].toLowerCase()}, então amanhã segue nele.`;save();render();return}
  if(d.dur){app.querySelectorAll('#durs button').forEach(x=>x.classList.toggle('sel',x===b));return}
  if(d.topic){app.querySelector('#topic').value=d.topic;return}
+ if(d.art){const r=arg.results[+d.art];go('mer',{run:1,topic:arg.q,min:arg.min,endAt:Date.now()+arg.min*6e4,path:[r.title]});return}
+ if(d.wiki){if(arg.path.length>=30)return;arg.path.push(d.wiki);const keep=arg;clearInterval(tick);render();window.claude?.hot?.snapshot?.(()=>({view,arg:keep}));scrollTo(0,0);return}
+ if(d.back){arg.path=arg.path.slice(0,+d.back+1);clearInterval(tick);render();return}
  if(d.person){app.querySelector('#pname').value=d.person;return}
  if(d.open){const m=app.querySelector('#msg');m.value=OPENERS[+d.open]+' ';m.focus();waUpdate();return}
  if(b.id==='wa'){const n=app.querySelector('#pname').value.trim();if(n&&!S.people.includes(n)){S.people.unshift(n);S.people=S.people.slice(0,8);save()}setTimeout(()=>go('out'),400);return}
  const a=d.act;if(!a)return;
  if(chAct(a))return;
  if(a==='next'){const t=today();S.seen[t]=(S.seen[t]||0)+1;save();render()}
- if(a==='dive'){const t=app.querySelector('#topic').value.trim();if(!t){toast('Escreva o assunto primeiro.');return}const m=durSel();go('mer',{run:1,topic:t,min:m,endAt:Date.now()+m*6e4})}
- if(a==='saveNote'){const n=app.querySelector('#note').value.trim();if(n){S.dives.unshift({topic:arg.topic,note:n,date:today()});save()}go('out')}
+ if(a==='dive'){const t=app.querySelector('#topic').value.trim();if(!t){toast('Escreva o assunto primeiro.');return}const m=durSel();b.disabled=true;b.textContent='Buscando…';
+  wikiSearch(t).then(results=>go('mer',{q:t,min:m,results}),()=>{go('mer',{run:1,offline:1,topic:t,min:m,endAt:Date.now()+m*6e4});toast('Sem conexão com a Wikipédia. Começando só o cronômetro.')})}
+ if(a==='saveNote'){const n=app.querySelector('#note').value.trim();if(n){S.dives.unshift({topic:arg.topic,note:n,date:today(),path:arg.path||[]});save()}go('out')}
  if(a==='start'){const t=app.querySelector('#task').value.trim();if(!t){toast('Escreva o primeiro passo.');return}const m=durSel();go('com',{run:1,task:t,min:m,endAt:Date.now()+m*6e4})}
- if(a==='stop'){view==='mer'?go('merNote',{topic:arg.topic}):go('out')}
+ if(a==='stop'){view==='mer'?go('merNote',{topic:arg.topic,path:arg.path}):go('out')}
  if(a==='win'){const w=app.querySelector('#win');const t=w.value.trim();if(!t){toast('Escreva o que você fez.');return}S.wins.unshift({t,d:today()});save();toast('Guardado no seu pote.');render()}
  if(a==='copy'){const m=app.querySelector('#msg').value;navigator.clipboard?.writeText(m).then(()=>toast('Copiado.'),()=>toast('Não consegui copiar.'))}
 });
 
-document.getElementById('map').innerHTML=`<div class="mrow h"><div>Necessidade</div><div>Como a rede social explora</div><div>Como o Porto atende</div></div>`+MAP.map(r=>`<div class="mrow"><div><b>${r[0]}</b><span class="who">${r[1]}</span></div><div>${r[2]}</div><div class="fix">${r[3]}</div></div>`).join('');
+document.getElementById('map').innerHTML=`<div class="mrow h"><div>Necessidade</div><div>Como a rede social explora</div><div>Como o Lemnis atende</div></div>`+MAP.map(r=>`<div class="mrow"><div><b>${r[0]}</b><span class="who">${r[1]}</span></div><div>${r[2]}</div><div class="fix">${r[3]}</div></div>`).join('');
 
 const h=window.claude?.hot;
 const start=d=>{if(d&&d.view&&V[d.view]){view=d.view;arg=d.arg??null}render()};
