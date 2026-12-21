@@ -207,7 +207,7 @@ label{font-weight:700;display:block;margin:14px 0 6px}
 const NEEDS=[
  {id:'jog',t:'Desafio do dia',s:'três problemas para pensar com calma',w:1,ic:'<rect x="3" y="3" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="17" y="3" width="10" height="10" rx="2" fill="var(--acc)"/><rect x="3" y="17" width="10" height="10" rx="2" fill="none" stroke="var(--acc)" stroke-width="2.5"/><rect x="17" y="17" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/>'},
  {id:'nov',t:'Novidade',s:'algo curioso, rápido',ic:'<circle cx="15" cy="15" r="11" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15 8v8l5 3" stroke="var(--acc)" stroke-width="2.5" fill="none" stroke-linecap="round"/>'},
- {id:'mer',t:'Mergulho',s:'no assunto que eu amo',ic:'<path d="M3 18c4-4 8 4 12 0s8 4 12 0" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15 3v11" stroke="var(--acc)" stroke-width="2.5" stroke-linecap="round"/><path d="M11 10l4 4 4-4" stroke="var(--acc)" stroke-width="2.5" fill="none"/>'},
+ {id:'mer',t:'Mergulho',s:'em breve',soon:1,ic:'<path d="M3 18c4-4 8 4 12 0s8 4 12 0" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15 3v11" stroke="var(--acc)" stroke-width="2.5" stroke-linecap="round"/><path d="M11 10l4 4 4-4" stroke="var(--acc)" stroke-width="2.5" fill="none"/>'},
  {id:'gen',t:'Gente',s:'falar com alguém',ic:'<circle cx="10" cy="11" r="4" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="21" cy="11" r="4" fill="none" stroke="var(--acc)" stroke-width="2.5"/><path d="M3 26c1-5 4-7 7-7s6 2 7 7M14 26c1-5 4-7 7-7s6 2 7 7" stroke="currentColor" stroke-width="2.5" fill="none"/>'},
  {id:'des',t:'Descanso',s:'desligar um pouco',ic:'<path d="M21 4a11 11 0 1 0 5 17A9 9 0 0 1 21 4z" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="23" cy="9" r="2" fill="var(--acc)"/>'},
  {id:'con',t:'Ser visto',s:'registrar algo que fiz',ic:'<path d="M15 3l3.5 7.5L26 12l-5.5 5 1.5 8-7-4-7 4 1.5-8L4 12l7.5-1.5z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="15" cy="15" r="2.5" fill="var(--acc)"/>'},
@@ -334,20 +334,16 @@ const backBtn='<button class="back" data-go="home">← voltar</button>';
 function go(v,a){clearInterval(tick);tick=null;view=v;arg=a??null;render();window.claude?.hot?.snapshot?.(()=>({view,arg}))}
 
 const V={
-home(){return top()+`<p class="q">O que você veio buscar agora?</p><div class="needs">${NEEDS.map(n=>`<button class="need${n.w?' wide':''}" data-go="${n.id}"><svg viewBox="0 0 30 30" aria-hidden="true">${n.ic}</svg><div><b>${n.t}</b><span>${n.s}</span></div></button>`).join('')}</div><p class="small" style="margin-top:16px">Não tem feed aqui. Escolha uma coisa, faça, e saia.</p>`},
+home(){return top()+`<p class="q">O que você veio buscar agora?</p><div class="needs">${NEEDS.map(n=>`<button class="need${n.w?' wide':''}"${n.soon?' disabled aria-disabled="true" style="opacity:.5;cursor:default"':` data-go="${n.id}"`}><svg viewBox="0 0 30 30" aria-hidden="true">${n.ic}</svg><div><b>${n.t}</b><span>${n.s}</span></div></button>`).join('')}</div><p class="small" style="margin-top:16px">Não tem feed aqui. Escolha uma coisa, faça, e saia.</p>`},
 
 nov(){const d=today(),n=S.seen[d]||0;const base=Math.floor(Date.now()/864e5)*3;
  if(n>=3)return top()+backBtn+end('As três de hoje acabaram.','Amanhã tem outras três. Que tal fazer uma das ações que ficaram pendentes?');
  const f=FACTS[(base+n)%FACTS.length];
  return top()+backBtn+`<div class="dots">${[0,1,2].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div><p class="small">${n+1} de 3 hoje</p><div class="card"><h3>${f[0]}</h3><p style="margin:0">${f[1]}</p><div class="try"><b>Experimente:</b> ${f[2]}</div></div><div class="row"><button data-act="next">${n<2?'Próxima':'Terminar'}</button></div>`},
 
-mer(){if(arg&&arg.run&&arg.offline)return top()+timerView('Mergulho em '+esc(arg.topic),'Sem conteúdo agora. Pesquise do seu jeito e, no fim, anote uma coisa que aprendeu.');
- if(arg&&arg.run){const cur=arg.path[arg.path.length-1];return top()+`<div class="bar"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="small">Mergulho em ${esc(arg.topic)} · <b id="tt"></b> restantes</span><button class="ghost" data-act="stop" style="min-height:38px;padding:6px 12px">Encerrar</button></div><div class="tl"><i id="tl"></i></div>${arg.path.length>1?`<p class="path">Caminho: ${arg.path.map((t,i)=>i<arg.path.length-1?`<button data-back="${i}">${esc(t)}</button> →`:`<b>${esc(t)}</b>`).join(' ')}</p>`:''}</div>
- <h2 style="font-size:28px;margin:8px 0">${esc(cur)}</h2><div class="art" id="art"><p class="small">Carregando…</p></div>
- <p class="small" style="margin-top:22px">Texto da Wikipédia, licença CC BY-SA 4.0. <a href="https://pt.wikipedia.org/wiki/${encodeURIComponent(cur.replace(/ /g,'_'))}" target="_blank" rel="noopener">Ver original</a></p>`}
- if(arg&&arg.results)return top()+`<button class="back" data-go="mer">← mudar assunto</button><p class="q">${esc(arg.q)}</p><p class="small">Escolha por onde começar. Você vai ter ${arg.min} minutos.</p>${arg.results.length?arg.results.map((r,i)=>`<button class="res" data-art="${i}"><b>${esc(r.title)}</b><span>${esc(r.snippet)}</span></button>`).join(''):'<p>Não achei nada com esse nome. Tente outra palavra.</p>'}`;
+mer(){if(arg&&arg.run&&arg.offline)return top()+timerView('Mergulho em '+esc(arg.topic),'Quando acabar, anote uma coisa que você aprendeu.');
  const past=[...new Set(S.dives.map(x=>x.topic))].slice(0,6);
- return top()+backBtn+`<p class="q">Em que você quer mergulhar?</p><p class="small">O Lemnis busca o assunto na Wikipédia e você lê aqui dentro, pelo tempo que escolher.</p><label for="topic">Assunto</label><input id="topic" placeholder="ex.: trens japoneses, fungos, Taylor Swift" value="">${past.length?`<p class="small" style="margin:10px 0 6px">Seus assuntos</p><div class="chips">${past.map(p=>`<button data-topic="${esc(p)}">${esc(p)}</button>`).join('')}</div>`:''}<label>Quanto tempo, decidido agora</label><div class="chips" id="durs">${[15,25,45].map(m=>`<button data-dur="${m}" class="${m===25?'sel':''}">${m} min</button>`).join('')}</div><div class="row"><button class="acc" data-act="dive">Buscar</button></div>${S.dives.length?`<p class="small" style="margin-top:20px">Últimas anotações</p><ul class="list">${S.dives.slice(0,4).map(x=>`<li>${esc(x.note)}<small>${esc(x.topic)} · ${esc(x.date)}</small></li>`).join('')}</ul>`:''}`},
+ return top()+backBtn+`<p class="q">Em que você quer mergulhar?</p><label for="topic">Assunto</label><input id="topic" placeholder="ex.: trens japoneses, fungos, Taylor Swift" value="">${past.length?`<p class="small" style="margin:10px 0 6px">Seus assuntos</p><div class="chips">${past.map(p=>`<button data-topic="${esc(p)}">${esc(p)}</button>`).join('')}</div>`:''}<label>Quanto tempo, decidido agora</label><div class="chips" id="durs">${[15,25,45].map(m=>`<button data-dur="${m}" class="${m===25?'sel':''}">${m} min</button>`).join('')}</div><div class="row"><button class="acc" data-act="dive">Começar mergulho</button></div>${S.dives.length?`<p class="small" style="margin-top:20px">Últimas anotações</p><ul class="list">${S.dives.slice(0,4).map(x=>`<li>${esc(x.note)}<small>${esc(x.topic)} · ${esc(x.date)}</small></li>`).join('')}</ul>`:''}`},
 
 merNote(){return top()+`<p class="q">Fim do mergulho.</p><label for="note">O que você aprendeu ou achou mais interessante sobre ${esc(arg.topic)}?</label>${arg.path&&arg.path.length?`<p class="small">Você leu: ${arg.path.map(esc).join(', ')}</p>`:''}<textarea id="note" placeholder="Uma frase já basta"></textarea><div class="row"><button data-act="saveNote">Guardar e sair</button><button class="ghost" data-go="out">Sair sem anotar</button></div>`},
 
@@ -404,37 +400,12 @@ function timerView(title,sub){return `<p class="small">Cronômetro de ${arg.min}
 
 function runTimer(done){const endAt=arg.endAt;const f=()=>{const left=Math.max(0,endAt-Date.now()),tot=arg.min*6e4;const s=Math.ceil(left/1000);const t=document.getElementById('tt'),a=document.getElementById('arc');if(t)t.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(a)a.setAttribute('stroke-dashoffset',String(603*(1-left/tot)));const l=document.getElementById('tl');if(l)l.style.width=(100*(1-left/tot))+'%';if(left<=0){clearInterval(tick);done()}};f();tick=setInterval(f,500)}
 
-// ---- Wikipédia: só texto e links internos; nada do HTML de fora entra sem passar pelo filtro ----
-const WK='https://pt.wikipedia.org/w/api.php?format=json&formatversion=2&origin=*&';
-const plain=h=>new DOMParser().parseFromString(h,'text/html').body.textContent;
-function wikiSearch(q){return fetch(WK+'action=query&list=search&srlimit=6&srsearch='+encodeURIComponent(q)).then(r=>r.json()).then(j=>j.query.search.map(x=>({title:x.title,snippet:plain(x.snippet)+'…'})))}
-const ARTC={};
-const STOPH=/^(Referências|Notas|Ver também|Ligações externas|Bibliografia|Leitura adicional|Fontes)/i;
-function cleanArt(html){const doc=new DOMParser().parseFromString(html,'text/html');const root=doc.querySelector('.mw-parser-output')||doc.body;
- root.querySelectorAll('table,style,script,link,sup,.reference,.mw-references-wrap,.navbox,.metadata,.mw-editsection,.hatnote,.thumb,figure,.infobox,.toc,#toc,.noprint,.ambox,.mw-empty-elt,img,math,.mwe-math-element').forEach(e=>e.remove());
- const out=document.createDocumentFragment(),OK={P:1,H2:1,H3:1,UL:1,OL:1,LI:1,B:1,STRONG:1,I:1,EM:1,BLOCKQUOTE:1};
- const copy=(n,to)=>{for(const c of n.childNodes){if(c.nodeType===3){to.appendChild(document.createTextNode(c.textContent));continue}if(c.nodeType!==1)continue;
-  if(c.tagName==='A'){const h=c.getAttribute('href')||'';const m=h.match(/^\/wiki\/([^#?]+)/);const t=m&&decodeURIComponent(m[1]).replace(/_/g,' ');
-   if(t&&!/^[^ ]+:/.test(t)){const b=document.createElement('button');b.className='wl';b.dataset.wiki=t;b.textContent=c.textContent;to.appendChild(b)}else to.appendChild(document.createTextNode(c.textContent));continue}
-  if(OK[c.tagName]){const e=document.createElement(c.tagName);copy(c,e);to.appendChild(e)}else copy(c,to)}};
- for(const el of [...root.children]){const h=el.matches('h2,div.mw-heading2')?el.textContent.trim():'';if(h&&STOPH.test(h))break;
-  if(el.matches('div.mw-heading')){const hh=el.querySelector('h2,h3');if(hh){const e=document.createElement(hh.tagName);e.textContent=hh.textContent;out.appendChild(e)}continue}
-  if(OK[el.tagName]){const e=document.createElement(el.tagName);copy(el,e);if(e.textContent.trim())out.appendChild(e)}}
- return out}
-function loadArt(title){const box=document.getElementById('art');if(!box)return;
- const show=d=>{const b=document.getElementById('art');if(!b)return;b.replaceChildren();if(d.img){const im=document.createElement('img');im.src=d.img;im.alt='';b.appendChild(im)}b.appendChild(d.frag.cloneNode(true))};
- if(ARTC[title]){show(ARTC[title]);return}
- Promise.all([fetch(WK+'action=parse&prop=text&redirects=1&disableeditsection=1&disabletoc=1&page='+encodeURIComponent(title)).then(r=>r.json()),
-  fetch('https://pt.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(title.replace(/ /g,'_'))).then(r=>r.ok?r.json():{}).catch(()=>({}))])
- .then(([j,sm])=>{if(!j.parse)throw 0;ARTC[title]={frag:cleanArt(j.parse.text),img:sm.thumbnail?.source||''};show(ARTC[title])})
- .catch(()=>{const b=document.getElementById('art');if(b)b.innerHTML='<p>Não consegui carregar este artigo. Confira a internet ou volte e escolha outro.</p>'})}
 function toast(m){let t=app.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';app.appendChild(t)}t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
 function durSel(){const b=app.querySelector('#durs .sel');return b?+b.dataset.dur:10}
 function waUpdate(){const m=app.querySelector('#msg'),a=app.querySelector('#wa');if(m&&a)a.href='https://wa.me/?text='+encodeURIComponent(m.value)}
 
 function render(){app.innerHTML=V[view]();
  if((view==='mer'||view==='com')&&arg&&arg.run)runTimer(()=>view==='mer'?go('merNote',{topic:arg.topic,path:arg.path}):go('out'));
- if(view==='mer'&&arg&&arg.run&&!arg.offline)loadArt(arg.path[arg.path.length-1]);
  if(view==='des'){const b=document.getElementById('breath'),bt=document.getElementById('bt');const endAt=Date.now()+18e4;let inn=false;const step=()=>{inn=!inn;b&&b.classList.toggle('in',inn)};setTimeout(step,50);let k=0;tick=setInterval(()=>{k++;if(k%8===0)step();const s=Math.max(0,Math.ceil((endAt-Date.now())/1000));if(bt)bt.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s<=0)go('out')},500)}
  if(view==='gen')waUpdate();
  if(view==='c')loadDict(cfg().n);
@@ -479,17 +450,14 @@ app.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)retu
   st.rateMsg=ni!==i?`Anotado. Amanhã, ${GAMES[k]} vem no nível ${LV[ORD[ni]].toLowerCase()}. Dá para mudar quando quiser.`:v==='o'?'Anotado. Amanhã segue no mesmo nível.':`Anotado. Este já é o nível ${LV[ORD[ni]].toLowerCase()}, então amanhã segue nele.`;save();render();return}
  if(d.dur){app.querySelectorAll('#durs button').forEach(x=>x.classList.toggle('sel',x===b));return}
  if(d.topic){app.querySelector('#topic').value=d.topic;return}
- if(d.art){const r=arg.results[+d.art];go('mer',{run:1,topic:arg.q,min:arg.min,endAt:Date.now()+arg.min*6e4,path:[r.title]});return}
- if(d.wiki){if(arg.path.length>=30)return;arg.path.push(d.wiki);const keep=arg;clearInterval(tick);render();window.claude?.hot?.snapshot?.(()=>({view,arg:keep}));scrollTo(0,0);return}
- if(d.back){arg.path=arg.path.slice(0,+d.back+1);clearInterval(tick);render();return}
  if(d.person){app.querySelector('#pname').value=d.person;return}
  if(d.open){const m=app.querySelector('#msg');m.value=OPENERS[+d.open]+' ';m.focus();waUpdate();return}
  if(b.id==='wa'){const n=app.querySelector('#pname').value.trim();if(n&&!S.people.includes(n)){S.people.unshift(n);S.people=S.people.slice(0,8);save()}setTimeout(()=>go('out'),400);return}
  const a=d.act;if(!a)return;
  if(chAct(a))return;
  if(a==='next'){const t=today();S.seen[t]=(S.seen[t]||0)+1;save();render()}
- if(a==='dive'){const t=app.querySelector('#topic').value.trim();if(!t){toast('Escreva o assunto primeiro.');return}const m=durSel();b.disabled=true;b.textContent='Buscando…';
-  wikiSearch(t).then(results=>go('mer',{q:t,min:m,results}),()=>{go('mer',{run:1,offline:1,topic:t,min:m,endAt:Date.now()+m*6e4});toast('Sem conexão com a Wikipédia. Começando só o cronômetro.')})}
+ if(a==='dive'){const t=app.querySelector('#topic').value.trim();if(!t){toast('Escreva o assunto primeiro.');return}const m=durSel();
+  go('mer',{run:1,offline:1,topic:t,min:m,endAt:Date.now()+m*6e4})}
  if(a==='saveNote'){const n=app.querySelector('#note').value.trim();if(n){S.dives.unshift({topic:arg.topic,note:n,date:today(),path:arg.path||[]});save()}go('out')}
  if(a==='start'){const t=app.querySelector('#task').value.trim();if(!t){toast('Escreva o primeiro passo.');return}const m=durSel();go('com',{run:1,task:t,min:m,endAt:Date.now()+m*6e4})}
  if(a==='stop'){view==='mer'?go('merNote',{topic:arg.topic,path:arg.path}):go('out')}
