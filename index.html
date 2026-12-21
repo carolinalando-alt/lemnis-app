@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#4b4fc4">
+<meta name="theme-color" content="#6a5ae0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Lemnis">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fdfcff,#2a2640);--ink:light-dark(#1d1b2e,#f3f0fa);--sea:light-dark(#4b4fc4,#6466dc);--sea2:light-dark(#ecebfb,#3b3656);--soft:light-dark(#625f78,#bdb6d2);--acc:light-dark(#f2604f,#ff8a72);--card:light-dark(rgba(255,255,255,.72),rgba(255,255,255,.06));--line:light-dark(#e3e0f0,rgba(255,255,255,.12));--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--blobsn:radial-gradient(38% 48% at 14% 18%,#ff8fa3,transparent 70%),radial-gradient(34% 44% at 55% 6%,#c9a7ff,transparent 70%),radial-gradient(36% 46% at 92% 26%,#7fe0ff,transparent 70%),radial-gradient(44% 54% at 12% 82%,#5fe3b4,transparent 70%),radial-gradient(48% 58% at 62% 72%,#6f9bff,transparent 70%),radial-gradient(40% 50% at 98% 96%,#b58cff,transparent 70%);--blobs:radial-gradient(38% 48% at 14% 18%,#ff5f6d,transparent 70%),radial-gradient(34% 44% at 52% 6%,#ffb04a,transparent 70%),radial-gradient(36% 46% at 90% 26%,#ffe15c,transparent 70%),radial-gradient(44% 54% at 12% 82%,#2fd39a,transparent 70%),radial-gradient(48% 58% at 62% 72%,#3d7bff,transparent 70%),radial-gradient(40% 50% at 98% 96%,#9b5cff,transparent 70%),radial-gradient(30% 40% at 42% 42%,#5fc8ff,transparent 70%)}
+:root{color-scheme:light dark;--bg:light-dark(#fdfcff,#2a2640);--ink:light-dark(#1d1b2e,#f3f0fa);--sea:light-dark(#6a5ae0,#7466e6);--sea2:light-dark(#efecfd,#3b3656);--soft:light-dark(#625f78,#bdb6d2);--acc:light-dark(#c2386d,#e0628f);--card:light-dark(rgba(255,255,255,.72),rgba(255,255,255,.06));--line:light-dark(#e3e0f0,rgba(255,255,255,.12));--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--blobsn:radial-gradient(38% 48% at 14% 18%,#ff8fa3,transparent 70%),radial-gradient(34% 44% at 55% 6%,#c9a7ff,transparent 70%),radial-gradient(36% 46% at 92% 26%,#7fe0ff,transparent 70%),radial-gradient(44% 54% at 12% 82%,#5fe3b4,transparent 70%),radial-gradient(48% 58% at 62% 72%,#6f9bff,transparent 70%),radial-gradient(40% 50% at 98% 96%,#b58cff,transparent 70%);--blobs:radial-gradient(38% 48% at 14% 18%,#ff6fa0,transparent 70%),radial-gradient(34% 44% at 52% 6%,#ffa8c8,transparent 70%),radial-gradient(36% 46% at 90% 26%,#ffe15c,transparent 70%),radial-gradient(44% 54% at 12% 82%,#2fd39a,transparent 70%),radial-gradient(48% 58% at 62% 72%,#8f8cff,transparent 70%),radial-gradient(40% 50% at 98% 96%,#9b5cff,transparent 70%),radial-gradient(30% 40% at 42% 42%,#a9dcff,transparent 70%)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -137,6 +137,8 @@ label{font-weight:700;display:block;margin:14px 0 6px}
 .wt.f{border-color:var(--ink)}
 .s2{background:var(--sea);border-color:var(--sea);color:#fff}
 .s1{background:var(--acc);border-color:var(--acc);color:#fff}
+.wt.s1{position:relative}
+.wt.s1::after{content:"";position:absolute;bottom:12%;width:6px;height:6px;border-radius:50%;background:#fff}
 .s0{background:transparent;border:2px dashed var(--line);color:var(--soft)}
 .kb{display:grid;gap:6px;margin-top:10px;touch-action:manipulation}
 .kr{display:flex;gap:5px;justify-content:center}
@@ -203,13 +205,13 @@ label{font-weight:700;display:block;margin:14px 0 6px}
 <script>
 {
 const NEEDS=[
- {id:'jog',t:'Desafio do dia',s:'três problemas para pensar com calma',w:1,ic:'<rect x="3" y="3" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="17" y="3" width="10" height="10" rx="2" fill="#ff6b4a"/><rect x="3" y="17" width="10" height="10" rx="2" fill="none" stroke="#ff6b4a" stroke-width="2.5"/><rect x="17" y="17" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/>'},
- {id:'nov',t:'Novidade',s:'algo curioso, rápido',ic:'<circle cx="15" cy="15" r="11" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15 8v8l5 3" stroke="#ff6b4a" stroke-width="2.5" fill="none" stroke-linecap="round"/>'},
- {id:'mer',t:'Mergulho',s:'no assunto que eu amo',ic:'<path d="M3 18c4-4 8 4 12 0s8 4 12 0" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15 3v11" stroke="#ff6b4a" stroke-width="2.5" stroke-linecap="round"/><path d="M11 10l4 4 4-4" stroke="#ff6b4a" stroke-width="2.5" fill="none"/>'},
- {id:'gen',t:'Gente',s:'falar com alguém',ic:'<circle cx="10" cy="11" r="4" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="21" cy="11" r="4" fill="none" stroke="#ff6b4a" stroke-width="2.5"/><path d="M3 26c1-5 4-7 7-7s6 2 7 7M14 26c1-5 4-7 7-7s6 2 7 7" stroke="currentColor" stroke-width="2.5" fill="none"/>'},
- {id:'des',t:'Descanso',s:'desligar um pouco',ic:'<path d="M21 4a11 11 0 1 0 5 17A9 9 0 0 1 21 4z" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="23" cy="9" r="2" fill="#ff6b4a"/>'},
- {id:'con',t:'Ser visto',s:'registrar algo que fiz',ic:'<path d="M15 3l3.5 7.5L26 12l-5.5 5 1.5 8-7-4-7 4 1.5-8L4 12l7.5-1.5z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="15" cy="15" r="2.5" fill="#ff6b4a"/>'},
- {id:'com',t:'Começar',s:'uma tarefa que travou',ic:'<rect x="4" y="6" width="22" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 11l7 4-7 4z" fill="#ff6b4a"/>'}
+ {id:'jog',t:'Desafio do dia',s:'três problemas para pensar com calma',w:1,ic:'<rect x="3" y="3" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="17" y="3" width="10" height="10" rx="2" fill="var(--acc)"/><rect x="3" y="17" width="10" height="10" rx="2" fill="none" stroke="var(--acc)" stroke-width="2.5"/><rect x="17" y="17" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/>'},
+ {id:'nov',t:'Novidade',s:'algo curioso, rápido',ic:'<circle cx="15" cy="15" r="11" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15 8v8l5 3" stroke="var(--acc)" stroke-width="2.5" fill="none" stroke-linecap="round"/>'},
+ {id:'mer',t:'Mergulho',s:'no assunto que eu amo',ic:'<path d="M3 18c4-4 8 4 12 0s8 4 12 0" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M15 3v11" stroke="var(--acc)" stroke-width="2.5" stroke-linecap="round"/><path d="M11 10l4 4 4-4" stroke="var(--acc)" stroke-width="2.5" fill="none"/>'},
+ {id:'gen',t:'Gente',s:'falar com alguém',ic:'<circle cx="10" cy="11" r="4" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="21" cy="11" r="4" fill="none" stroke="var(--acc)" stroke-width="2.5"/><path d="M3 26c1-5 4-7 7-7s6 2 7 7M14 26c1-5 4-7 7-7s6 2 7 7" stroke="currentColor" stroke-width="2.5" fill="none"/>'},
+ {id:'des',t:'Descanso',s:'desligar um pouco',ic:'<path d="M21 4a11 11 0 1 0 5 17A9 9 0 0 1 21 4z" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="23" cy="9" r="2" fill="var(--acc)"/>'},
+ {id:'con',t:'Ser visto',s:'registrar algo que fiz',ic:'<path d="M15 3l3.5 7.5L26 12l-5.5 5 1.5 8-7-4-7 4 1.5-8L4 12l7.5-1.5z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="15" cy="15" r="2.5" fill="var(--acc)"/>'},
+ {id:'com',t:'Começar',s:'uma tarefa que travou',ic:'<rect x="4" y="6" width="22" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 11l7 4-7 4z" fill="var(--acc)"/>'}
 ];
 const MAP=[
  ['Novidade','Mais citado em TDAH: busca de estímulo quando o ambiente está monótono.','Feed infinito com recompensa em intervalo variável: o próximo post pode ser incrível, então você rola mais um.','Três curiosidades por dia, cada uma com uma pequena ação no mundo real. Acabou, acabou.'],
@@ -314,7 +316,7 @@ function makeBal(r,lv){const W=lv==='p'?[3,4,5,6,7,8,9,11,12,13]:[2,3,4,5,6,7,8,
    if(lv==='l'?easy:lv==='m'?!easy:hard)return{w,M,t,ans:dot(t,w),sums:M.map(m=>dot(m,w))}}}}
 const bal=()=>{const l=TL().b;return GC['b'+l]||(GC['b'+l]=makeBal(rng(seedOf(today()+'balanca'+l)),l))};
 const bst=()=>{const c=CH();return c.b||(c.b={hint:0,tries:[]})};
-const SH=['<svg viewBox="0 0 30 30" aria-label="círculo"><circle cx="15" cy="15" r="12" fill="var(--sea)"/></svg>','<svg viewBox="0 0 30 30" aria-label="triângulo"><path d="M15 3l13 24H2z" fill="#ff6b4a"/></svg>','<svg viewBox="0 0 30 30" aria-label="quadrado"><rect x="3" y="3" width="24" height="24" rx="3" fill="#e8b23a"/></svg>'];
+const SH=['<svg viewBox="0 0 30 30" aria-label="círculo"><circle cx="15" cy="15" r="12" fill="var(--sea)"/></svg>','<svg viewBox="0 0 30 30" aria-label="triângulo"><path d="M15 3l13 24H2z" fill="var(--acc)"/></svg>','<svg viewBox="0 0 30 30" aria-label="quadrado"><rect x="3" y="3" width="24" height="24" rx="3" fill="#e8b23a"/></svg>'];
 const SHN=['círculo','triângulo','quadrado'];
 const shapes=v=>v.map((k,i)=>SH[i].repeat(k)).join('');
 const stat=st=>!st||!(st.started||st.done)?'<span class="st">Não começado</span>':st.done?`<span class="st done">${st.gave?'Resposta vista':'Resolvido'}</span>`:`<span class="st">Em andamento${st.min>=1?' · '+Math.round(st.min)+' min':''}</span>`;
